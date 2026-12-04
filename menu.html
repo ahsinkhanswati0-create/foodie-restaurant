@@ -1,0 +1,2055 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Menu | Foodie Restaurant</title>
+
+    <meta name="description"
+          content="Explore Foodie's delicious menu featuring burgers, pizza, pasta, desserts and refreshing drinks.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --secondary: #ff9f1c;
+            --dark: #171717;
+            --gray: #777;
+            --light: #fff8f3;
+            --white: #ffffff;
+            --border: #eeeeee;
+        }
+
+        body {
+            font-family: "DM Sans", Arial, Helvetica, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: white;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           HEADER
+           SAME HEADER FOR ALL PAGES
+        ===================================================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, .08);
+        }
+
+        .navbar {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white !important;
+            padding: 11px 20px;
+            border-radius: 30px;
+        }
+
+        .nav-btn:hover {
+            background: var(--dark) !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: transparent;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .menu-hero {
+            min-height: 58vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, .62),
+                    rgba(0, 0, 0, .62)
+                ),
+
+                url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1600&q=85")
+                center/cover;
+        }
+
+        .menu-hero-content {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .menu-hero span {
+            color: #ffd166;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .menu-hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(45px, 7vw, 70px);
+            line-height: 1.1;
+            margin: 10px 0;
+        }
+
+        .menu-hero p {
+            font-size: 18px;
+            color: #eee;
+            max-width: 650px;
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           GENERAL
+        ===================================================== */
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 42px;
+            margin: 8px 0;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 650px;
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           SEARCH + FILTER
+        ===================================================== */
+
+        .menu-tools {
+            background: var(--light);
+            padding: 35px 0;
+            border-bottom: 1px solid #f1e7df;
+        }
+
+        .tools-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+        }
+
+        .search-box span {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #888;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 52px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            outline: none;
+            padding: 0 20px 0 48px;
+            font-size: 14px;
+            background: white;
+            transition: .3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, .10);
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .category-btn {
+            border: 1px solid #ddd;
+            background: white;
+            color: #444;
+            padding: 11px 17px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+
+        /* =====================================================
+           MENU GRID
+        ===================================================== */
+
+        .menu-section {
+            background: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .06);
+            transition: .35s ease;
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .12);
+        }
+
+        .food-image {
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .food-image img {
+            height: 100%;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .food-card:hover .food-image img {
+            transform: scale(1.07);
+        }
+
+        .food-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: white;
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+        }
+
+        .food-info {
+            padding: 22px;
+        }
+
+        .food-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 8px;
+        }
+
+        .food-top h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 21px;
+            line-height: 1.2;
+        }
+
+        .rating {
+            white-space: nowrap;
+            color: #f59e0b;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .food-description {
+            color: var(--gray);
+            font-size: 14px;
+            min-height: 45px;
+            margin-bottom: 18px;
+        }
+
+        .food-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price {
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .add-btn {
+            width: 43px;
+            height: 43px;
+            border: none;
+            border-radius: 12px;
+            background: var(--dark);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            transform: scale(1.06);
+        }
+
+        .no-results {
+            display: none;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .no-results h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .no-results p {
+            color: var(--gray);
+        }
+
+
+        /* =====================================================
+           CTA
+        ===================================================== */
+
+        .cta {
+            background:
+                linear-gradient(
+                    rgba(255, 107, 53, .92),
+                    rgba(255, 107, 53, .92)
+                ),
+
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80")
+                center/cover;
+
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 48px;
+            margin: 10px 0;
+        }
+
+        .cta p {
+            max-width: 650px;
+            margin: auto auto 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 30px;
+            background: white;
+            color: var(--primary);
+            font-weight: bold;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: var(--dark);
+            color: white;
+            border-color: var(--dark);
+        }
+
+
+        /* =====================================================
+           FOOTER
+           SAME FOOTER FOR ALL PAGES
+        ===================================================== */
+
+        footer {
+            background: #111;
+            color: white;
+            padding: 70px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .footer-logo {
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            color: #aaa;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin: 10px 0;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            transition: .3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .socials a {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #222;
+            transition: .3s;
+        }
+
+        .socials a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            border-top: 1px solid #292929;
+            margin-top: 45px;
+            padding-top: 20px;
+            text-align: center;
+            color: #777;
+        }
+
+
+        /* =====================================================
+           CART
+        ===================================================== */
+
+        .cart-wrapper {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 3000;
+        }
+
+        .cart-btn {
+            width: 58px;
+            height: 58px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .20);
+            transition: .3s;
+        }
+
+        .cart-btn:hover {
+            background: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -4px;
+            width: 23px;
+            height: 23px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast {
+            position: fixed;
+            right: 25px;
+            bottom: 95px;
+            background: #222;
+            color: white;
+            padding: 15px 22px;
+            border-radius: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            pointer-events: none;
+            transition: .4s;
+            z-index: 5000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width: 950px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 25px;
+                display: none;
+                box-shadow: 0 10px 20px rgba(0,0,0,.08);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .tools-box {
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        @media(max-width: 600px) {
+
+            section {
+                padding: 65px 0;
+            }
+
+            .menu-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-hero {
+                min-height: 50vh;
+            }
+
+            .menu-hero h1 {
+                font-size: 45px;
+            }
+
+            .section-title h2 {
+                font-size: 34px;
+            }
+
+            .cta h2 {
+                font-size: 35px;
+            }
+
+            .categories {
+                width: 100%;
+            }
+
+            .category-btn {
+                flex: 1;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+    <div class="container navbar">
+
+        <a href="./index.html" class="logo">
+            Food<span>ie.</span>
+        </a>
+
+
+        <div class="menu-toggle" id="menuToggle">
+            ☰
+        </div>
+
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="./index.html">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="./about.html">
+                    About
+                </a>
+            </li>
+
+            <li>
+                <a href="./menu.html" class="active">
+                    Menu
+                </a>
+            </li>
+
+            <li>
+                <a href="./gallery.html">
+                    Gallery
+                </a>
+            </li>
+
+            <li>
+                <a href="./contact.html">
+                    Contact
+                </a>
+            </li>
+
+            <li>
+                <a href="./reservation.html"
+                   class="nav-btn">
+                    Book a Table
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="menu-hero">
+
+    <div class="container">
+
+        <div class="menu-hero-content">
+
+            <span>
+                Explore Foodie's Menu
+            </span>
+
+            <h1>
+                Delicious Food,
+                Made With Love.
+            </h1>
+
+            <p>
+                Discover our selection of delicious dishes,
+                prepared with fresh ingredients and served
+                with passion.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SEARCH + FILTER
+===================================================== -->
+
+<section class="menu-tools">
+
+    <div class="container">
+
+        <div class="tools-box">
+
+            <div class="search-box">
+
+                <span>🔍</span>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search your favorite food..."
+                    aria-label="Search menu">
+
+            </div>
+
+
+            <div class="categories">
+
+                <button
+                    class="category-btn active"
+                    data-category="all">
+                    All
+                </button>
+
+                <button
+                    class="category-btn"
+                    data-category="burger">
+                    Burgers
+                </button>
+
+                <button
+                    class="category-btn"
+                    data-category="pizza">
+                    Pizza
+                </button>
+
+                <button
+                    class="category-btn"
+                    data-category="pasta">
+                    Pasta
+                </button>
+
+                <button
+                    class="category-btn"
+                    data-category="dessert">
+                    Desserts
+                </button>
+
+                <button
+                    class="category-btn"
+                    data-category="drink">
+                    Drinks
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MENU
+===================================================== -->
+
+<section class="menu-section" id="menu">
+
+    <div class="container">
+
+
+        <div class="section-title">
+
+            <span>
+                Our Menu
+            </span>
+
+            <h2>
+                Choose Your Favorite
+            </h2>
+
+            <p>
+                From juicy burgers and crispy pizzas
+                to creamy pasta and delicious desserts,
+                there's something for everyone.
+            </p>
+
+        </div>
+
+
+        <div class="menu-grid" id="menuGrid">
+
+
+            <!-- BURGER 1 -->
+
+            <article
+                class="food-card"
+                data-category="burger"
+                data-name="Classic Beef Burger">
+
+                <div class="food-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+                        alt="Classic Beef Burger">
+
+                    <span class="food-badge">
+                        Popular
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-top">
+
+                        <h3>
+                            Classic Beef Burger
+                        </h3>
+
+                        <span class="rating">
+                            ★ 4.9
+                        </span>
+
+                    </div>
+
+
+                    <p class="food-description">
+                        Juicy beef patty with fresh lettuce,
+                        tomato, cheese and our signature sauce.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <span class="price">
+                            Rs. 799
+                        </span>
+
+                        <button
+                            class="add-btn"
+                            data-item="Classic Beef Burger">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- BURGER 2 -->
+
+            <article
+                class="food-card"
+                data-category="burger"
+                data-name="Crispy Chicken Burger">
+
+                <div class="food-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=85"
+                        alt="Crispy Chicken Burger">
+
+                    <span class="food-badge">
+                        Chef's Choice
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-top">
+
+                        <h3>
+                            Crispy Chicken Burger
+                        </h3>
+
+                        <span class="rating">
+                            ★ 4.8
+                        </span>
+
+                    </div>
+
+
+                    <p class="food-description">
+                        Crispy chicken fillet with fresh vegetables
+                        and creamy house dressing.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <span class="price">
+                            Rs. 699
+                        </span>
+
+                        <button
+                            class="add-btn"
+                            data-item="Crispy Chicken Burger">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PIZZA 1 -->
+
+            <article
+                class="food-card"
+                data-category="pizza"
+                data-name="Margherita Pizza">
+
+                <div class="food-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85"
+                        alt="Margherita Pizza">
+
+                    <span class="food-badge">
+                        Classic
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-top">
+
+                        <h3>
+                            Margherita Pizza
+                        </h3>
+
+                        <span class="rating">
+                            ★ 4.7
+                        </span>
+
+                    </div>
+
+
+                    <p class="food-description">
+                        Fresh mozzarella, tomato sauce and basil
+                        baked over our signature crispy crust.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <span class="price">
+                            Rs. 1,099
+                        </span>
+
+                        <button
+                            class="add-btn"
+                            data-item="Margherita Pizza">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PIZZA 2 -->
+
+            <article
+                class="food-card"
+                data-category="pizza"
+                data-name="Pepperoni Pizza">
+
+                <div class="food-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85"
+                        alt="Pepperoni Pizza">
+
+                    <span class="food-badge">
+                        Best Seller
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-top">
+
+                        <h3>
+                            Pepperoni Pizza
+                        </h3>
+
+                        <span class="rating">
+                            ★ 4.9
+                        </span>
+
+                    </div>
+
+
+                    <p class="food-description">
+                        Loaded with pepperoni, mozzarella and
+                        rich tomato sauce.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <span class="price">
+                            Rs. 1,299
+                        </span>
+
+                        <button
+                            class="add-btn"
+                            data-item="Pepperoni Pizza">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PASTA 1 -->
+
+            <article
+                class="food-card"
+                data-category="pasta"
+                data-name="Creamy Alfredo Pasta">
+
+                <div class="food-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=85"
+                        alt="Creamy Alfredo Pasta">
+
+                    <span class="food-badge">
+                        Creamy
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-top">
+
+                        <h3>
+                            Creamy Alfredo Pasta
+                        </h3>
+
+                        <span class="rating">
+                            ★ 4.8
+                        </span>
+
+                    </div>
+
+
+                    <p class="food-description">
+                        Silky Alfredo sauce tossed with pasta
+                        and topped with parmesan cheese.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <span class="price">
+                            Rs. 899
+                        </span>
+
+                        <button
+                            class="add-btn"
+                            data-item="Creamy Alfredo Pasta">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PASTA 2 -->
+
+            <article
+                class="food-card"
+                data-category="pasta"
+                data-name="Spicy Arrabbiata Pasta">
+
+                <div class="food-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85"
+                        alt="Spicy Arrabbiata Pasta">
+
+                    <span class="food-badge">
+                        Spicy
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-top">
+
+                        <h3>
+                            Spicy Arrabbiata
+                        </h3>
+
+                        <span class="rating">
+                            ★ 4.6
+                        </span>
+
+                    </div>
+
+
+                    <p class="food-description">
+                        Pasta tossed in spicy tomato sauce with
+                        garlic, herbs and parmesan.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <span class="price">
+                            Rs. 849
+                        </span>
+
+                        <button
+                            class="add-btn"
+                            data-item="Spicy Arrabbiata">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- DESSERT 1 -->
+
+            <article
+                class="food-card"
+                data-category="dessert"
+                data-name="Chocolate Cake">
+
+                <div class="food-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85"
+                        alt="Chocolate Cake">
+
+                    <span class="food-badge">
+                        Sweet
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-top">
+
+                        <h3>
+                            Chocolate Cake
+                        </h3>
+
+                        <span class="rating">
+                            ★ 4.9
+                        </span>
+
+                    </div>
+
+
+                    <p class="food-description">
+                        Rich and moist chocolate cake layered
+                        with smooth chocolate cream.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <span class="price">
+                            Rs. 499
+                        </span>
+
+                        <button
+                            class="add-btn"
+                            data-item="Chocolate Cake">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- DESSERT 2 -->
+
+            <article
+                class="food-card"
+                data-category="dessert"
+                data-name="Classic Cheesecake">
+
+                <div class="food-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=85"
+                        alt="Classic Cheesecake">
+
+                    <span class="food-badge">
+                        Favorite
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-top">
+
+                        <h3>
+                            Classic Cheesecake
+                        </h3>
+
+                        <span class="rating">
+                            ★ 4.8
+                        </span>
+
+                    </div>
+
+
+                    <p class="food-description">
+                        Smooth creamy cheesecake with a buttery
+                        biscuit base and fresh berry topping.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <span class="price">
+                            Rs. 599
+                        </span>
+
+                        <button
+                            class="add-btn"
+                            data-item="Classic Cheesecake">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- DRINK 1 -->
+
+            <article
+                class="food-card"
+                data-category="drink"
+                data-name="Strawberry Shake">
+
+                <div class="food-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85"
+                        alt="Strawberry Shake">
+
+                    <span class="food-badge">
+                        Fresh
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-top">
+
+                        <h3>
+                            Strawberry Shake
+                        </h3>
+
+                        <span class="rating">
+                            ★ 4.7
+                        </span>
+
+                    </div>
+
+
+                    <p class="food-description">
+                        Fresh strawberries blended with creamy
+                        milk for a refreshing shake.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <span class="price">
+                            Rs. 449
+                        </span>
+
+                        <button
+                            class="add-btn"
+                            data-item="Strawberry Shake">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- DRINK 2 -->
+
+            <article
+                class="food-card"
+                data-category="drink"
+                data-name="Fresh Lemon Mojito">
+
+                <div class="food-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=85"
+                        alt="Fresh Lemon Mojito">
+
+                    <span class="food-badge">
+                        Refreshing
+                    </span>
+
+                </div>
+
+
+                <div class="food-info">
+
+                    <div class="food-top">
+
+                        <h3>
+                            Fresh Lemon Mojito
+                        </h3>
+
+                        <span class="rating">
+                            ★ 4.6
+                        </span>
+
+                    </div>
+
+
+                    <p class="food-description">
+                        Zesty lemon, fresh mint and sparkling
+                        water for a refreshing drink.
+                    </p>
+
+
+                    <div class="food-bottom">
+
+                        <span class="price">
+                            Rs. 349
+                        </span>
+
+                        <button
+                            class="add-btn"
+                            data-item="Fresh Lemon Mojito">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- NO RESULTS -->
+
+            <div class="no-results" id="noResults">
+
+                <h3>
+                    No Food Found 😔
+                </h3>
+
+                <p>
+                    Try another search or choose a different category.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <span>
+            Ready For A Great Meal?
+        </span>
+
+        <h2>
+            Your Table Is Waiting.
+        </h2>
+
+        <p>
+            Come visit Foodie and enjoy an unforgettable
+            dining experience with your loved ones.
+        </p>
+
+        <a href="index.html#reservation" class="btn">
+            Book Your Table
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+
+            <div class="footer-col">
+
+                <div class="footer-logo">
+                    Foodie.
+                </div>
+
+                <p>
+                    Delicious food, warm hospitality and
+                    memorable dining experiences.
+                </p>
+
+
+                <div class="socials">
+
+                    <a href="#" class="socialBtn">
+                        f
+                    </a>
+
+                    <a href="#" class="socialBtn">
+                        𝕏
+                    </a>
+
+                    <a href="#" class="socialBtn">
+                        ◎
+                    </a>
+
+                    <a href="#" class="socialBtn">
+                        in
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="menu.html">
+                            Our Menu
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#gallery">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#contact">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>
+                    Services
+                </h3>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="./reservation">
+                            Table Reservation
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./menu.html">
+                            Dine In
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./menu.html">
+                            Take Away
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="events.html">
+                            Private Events
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>
+                    Opening Hours
+                </h3>
+
+                <p>
+                    Monday - Friday<br>
+                    10:00 AM - 11:00 PM
+                </p>
+
+                <br>
+
+                <p>
+                    Saturday - Sunday<br>
+                    09:00 AM - 12:00 AM
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © <span id="year"></span>
+            Foodie Restaurant.
+            All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     CART
+===================================================== -->
+
+<div class="cart-wrapper">
+
+    <button
+        class="cart-btn"
+        id="cartBtn"
+        aria-label="Shopping Cart">
+
+        🛒
+
+        <span
+            class="cart-count"
+            id="cartCount">
+            0
+        </span>
+
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+    /* =====================================================
+       MOBILE NAVIGATION
+    ===================================================== */
+
+    const menuToggle =
+        document.getElementById("menuToggle");
+
+    const navLinks =
+        document.getElementById("navLinks");
+
+
+    menuToggle.addEventListener("click", () => {
+
+        navLinks.classList.toggle("show");
+
+        menuToggle.textContent =
+            navLinks.classList.contains("show")
+                ? "✕"
+                : "☰";
+
+    });
+
+
+    document
+        .querySelectorAll(".nav-links a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("show");
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+
+    /* =====================================================
+       MENU SEARCH + CATEGORY FILTER
+    ===================================================== */
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    const categoryButtons =
+        document.querySelectorAll(".category-btn");
+
+    const foodCards =
+        document.querySelectorAll(".food-card");
+
+    const noResults =
+        document.getElementById("noResults");
+
+
+    let selectedCategory = "all";
+
+
+    function filterMenu() {
+
+        const searchValue =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+        let visibleItems = 0;
+
+
+        foodCards.forEach(card => {
+
+            const category =
+                card.dataset.category;
+
+            const name =
+                card.dataset.name.toLowerCase();
+
+            const description =
+                card
+                    .querySelector(".food-description")
+                    .textContent
+                    .toLowerCase();
+
+
+            const categoryMatch =
+                selectedCategory === "all" ||
+                category === selectedCategory;
+
+
+            const searchMatch =
+                name.includes(searchValue) ||
+                description.includes(searchValue);
+
+
+            if (
+                categoryMatch &&
+                searchMatch
+            ) {
+
+                card.style.display = "block";
+
+                visibleItems++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+
+        noResults.style.display =
+            visibleItems === 0
+                ? "block"
+                : "none";
+
+    }
+
+
+    categoryButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            categoryButtons.forEach(btn => {
+
+                btn.classList.remove("active");
+
+            });
+
+
+            button.classList.add("active");
+
+
+            selectedCategory =
+                button.dataset.category;
+
+
+            filterMenu();
+
+        });
+
+    });
+
+
+    searchInput.addEventListener(
+        "input",
+        filterMenu
+    );
+
+
+    /* =====================================================
+       CART
+    ===================================================== */
+
+    const addButtons =
+        document.querySelectorAll(".add-btn");
+
+    const cartCount =
+        document.getElementById("cartCount");
+
+    const cartBtn =
+        document.getElementById("cartBtn");
+
+    const toast =
+        document.getElementById("toast");
+
+
+    let cartItems = 0;
+
+
+    function showToast(message) {
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 2500);
+
+    }
+
+
+    addButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            cartItems++;
+
+            cartCount.textContent =
+                cartItems;
+
+
+            const itemName =
+                button.dataset.item;
+
+
+            showToast(
+                itemName + " added to cart!"
+            );
+
+
+            button.textContent = "✓";
+
+
+            setTimeout(() => {
+
+                button.textContent = "+";
+
+            }, 1000);
+
+        });
+
+    });
+
+
+    cartBtn.addEventListener("click", () => {
+
+        if (cartItems === 0) {
+
+            showToast(
+                "Your cart is currently empty."
+            );
+
+        } else {
+
+            showToast(
+                "You have " +
+                cartItems +
+                " item" +
+                (cartItems > 1 ? "s" : "") +
+                " in your cart."
+            );
+
+        }
+
+    });
+
+
+    /* =====================================================
+       SOCIAL BUTTONS
+    ===================================================== */
+
+    document
+        .querySelectorAll(".socialBtn")
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                event => {
+
+                    event.preventDefault();
+
+                    showToast(
+                        "Social media link will be connected soon."
+                    );
+
+                }
+            );
+
+        });
+
+
+    /* =====================================================
+       CURRENT YEAR
+    ===================================================== */
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+
+</script>
+
+
+</body>
+</html>

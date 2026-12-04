@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | Foodie Restaurant</title>
+
+    <meta name="description"
+          content="Explore Foodie's restaurant gallery featuring delicious food, beautiful dining spaces and memorable moments.">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+
+        :root {
+            --primary: #ff6b35;
+            --secondary: #ff9f1c;
+            --dark: #171717;
+            --gray: #777;
+            --light: #fff8f3;
+            --white: #ffffff;
+            --border: #eeeeee;
+        }
+
+
+        body {
+            font-family: "DM Sans", Arial, Helvetica, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: white;
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        button {
+            border: none;
+        }
+
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           HEADER
+           SAME HEADER FOR ALL PAGES
+        ===================================================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, .08);
+        }
+
+
+        .navbar {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+
+        .logo {
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+
+        .logo span {
+            color: var(--dark);
+        }
+
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+
+        .nav-links a {
+            font-weight: 600;
+            transition: .3s;
+        }
+
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+
+        .nav-btn {
+            background: var(--primary);
+            color: white !important;
+            padding: 11px 20px;
+            border-radius: 30px;
+        }
+
+
+        .nav-btn:hover {
+            background: var(--dark) !important;
+        }
+
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: transparent;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .gallery-hero {
+            min-height: 58vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, .62),
+                    rgba(0, 0, 0, .62)
+                ),
+
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85")
+                center/cover;
+        }
+
+
+        .gallery-hero-content {
+            max-width: 800px;
+            margin: auto;
+        }
+
+
+        .gallery-hero span {
+            color: #ffd166;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+
+        .gallery-hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(45px, 7vw, 70px);
+            line-height: 1.1;
+            margin: 10px 0;
+        }
+
+
+        .gallery-hero p {
+            font-size: 18px;
+            color: #eee;
+            max-width: 650px;
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           GENERAL SECTION
+        ===================================================== */
+
+        section {
+            padding: 90px 0;
+        }
+
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+
+        .section-title span {
+            color: var(--primary);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+
+        .section-title h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 42px;
+            margin: 8px 0;
+        }
+
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 650px;
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           GALLERY TOOLS
+        ===================================================== */
+
+        .gallery-tools {
+            background: var(--light);
+            padding: 35px 0;
+            border-bottom: 1px solid #f1e7df;
+        }
+
+
+        .tools-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+
+        .gallery-search {
+            position: relative;
+            flex: 1;
+        }
+
+
+        .gallery-search span {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #888;
+        }
+
+
+        .gallery-search input {
+            width: 100%;
+            height: 52px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            outline: none;
+            padding: 0 20px 0 48px;
+            background: white;
+            transition: .3s;
+        }
+
+
+        .gallery-search input:focus {
+            border-color: var(--primary);
+            box-shadow:
+                0 0 0 4px rgba(255, 107, 53, .10);
+        }
+
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+
+        .filter-btn {
+            padding: 11px 18px;
+            border-radius: 30px;
+            background: white;
+            border: 1px solid #ddd;
+            color: #444;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+
+        /* =====================================================
+           GALLERY SECTION
+        ===================================================== */
+
+        .gallery-section {
+            background: white;
+        }
+
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(12, 1fr);
+            gap: 20px;
+        }
+
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            background: #eee;
+            min-height: 280px;
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, .07);
+            transition: .4s ease;
+        }
+
+
+        .gallery-item:nth-child(1),
+        .gallery-item:nth-child(6) {
+            grid-column: span 6;
+        }
+
+
+        .gallery-item:nth-child(2),
+        .gallery-item:nth-child(3),
+        .gallery-item:nth-child(4),
+        .gallery-item:nth-child(5),
+        .gallery-item:nth-child(7),
+        .gallery-item:nth-child(8),
+        .gallery-item:nth-child(9),
+        .gallery-item:nth-child(10) {
+            grid-column: span 3;
+        }
+
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            min-height: 280px;
+            object-fit: cover;
+            transition: .6s ease;
+        }
+
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, .10),
+                    rgba(0, 0, 0, .78)
+                );
+
+            opacity: 0;
+            transition: .4s ease;
+        }
+
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+
+        .gallery-overlay span {
+            color: #ffd166;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+
+
+        .gallery-overlay h3 {
+            color: white;
+            font-family: "Playfair Display", serif;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+
+        .view-btn {
+            background: white;
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+
+        .view-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+
+        .gallery-item.hide {
+            display: none;
+        }
+
+
+        /* =====================================================
+           NO RESULTS
+        ===================================================== */
+
+        .no-results {
+            display: none;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+
+        .no-results h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+
+        .no-results p {
+            color: var(--gray);
+        }
+
+
+        /* =====================================================
+           GALLERY STATS
+        ===================================================== */
+
+        .gallery-stats {
+            background: var(--light);
+        }
+
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(4, 1fr);
+            gap: 25px;
+        }
+
+
+        .stat-box {
+            background: white;
+            text-align: center;
+            padding: 35px 20px;
+            border-radius: 18px;
+            border: 1px solid #eee;
+            transition: .3s;
+        }
+
+
+        .stat-box:hover {
+            transform: translateY(-6px);
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .08);
+        }
+
+
+        .stat-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+
+        .stat-box h3 {
+            color: var(--primary);
+            font-size: 34px;
+            font-family: "Playfair Display", serif;
+        }
+
+
+        .stat-box p {
+            color: var(--gray);
+        }
+
+
+        /* =====================================================
+           CTA
+        ===================================================== */
+
+        .cta {
+            background:
+                linear-gradient(
+                    rgba(255, 107, 53, .92),
+                    rgba(255, 107, 53, .92)
+                ),
+
+                url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1600&q=80")
+                center/cover;
+
+            color: white;
+            text-align: center;
+        }
+
+
+        .cta h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 48px;
+            margin: 10px 0;
+        }
+
+
+        .cta p {
+            max-width: 650px;
+            margin: auto auto 25px;
+        }
+
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 30px;
+            background: white;
+            color: var(--primary);
+            font-weight: bold;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+
+        .btn:hover {
+            background: var(--dark);
+            color: white;
+            border-color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           FOOTER
+           SAME FOOTER FOR ALL PAGES
+        ===================================================== */
+
+        footer {
+            background: #111;
+            color: white;
+            padding: 70px 0 20px;
+        }
+
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns:
+                2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+
+        .footer-logo {
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+
+        .footer-col p {
+            color: #aaa;
+        }
+
+
+        .footer-col h3 {
+            margin-bottom: 18px;
+        }
+
+
+        .footer-links {
+            list-style: none;
+        }
+
+
+        .footer-links li {
+            margin: 10px 0;
+        }
+
+
+        .footer-links a {
+            color: #aaa;
+            transition: .3s;
+        }
+
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+
+        .socials a {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #222;
+            transition: .3s;
+        }
+
+
+        .socials a:hover {
+            background: var(--primary);
+        }
+
+
+        .copyright {
+            border-top: 1px solid #292929;
+            margin-top: 45px;
+            padding-top: 20px;
+            text-align: center;
+            color: #777;
+        }
+
+
+        /* =====================================================
+           LIGHTBOX
+        ===================================================== */
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+
+            display: none;
+            align-items: center;
+            justify-content: center;
+
+            padding: 30px;
+
+            background:
+                rgba(0, 0, 0, .92);
+        }
+
+
+        .lightbox.show {
+            display: flex;
+            animation: fadeIn .3s ease;
+        }
+
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+
+        .lightbox-content {
+            position: relative;
+            width: min(1000px, 90vw);
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 78vh;
+            width: auto;
+            border-radius: 12px;
+            object-fit: contain;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, .45);
+        }
+
+
+        .lightbox-title {
+            position: absolute;
+            left: 50%;
+            bottom: -45px;
+            transform: translateX(-50%);
+
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+
+        .lightbox-close {
+            position: fixed;
+            top: 25px;
+            right: 30px;
+
+            width: 45px;
+            height: 45px;
+
+            border-radius: 50%;
+            background: white;
+            color: var(--dark);
+
+            font-size: 24px;
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+
+        .lightbox-close:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+
+        .lightbox-arrow {
+            position: fixed;
+
+            top: 50%;
+            transform: translateY(-50%);
+
+            width: 48px;
+            height: 48px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, .95);
+            color: var(--dark);
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+
+        .lightbox-arrow:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+
+        .lightbox-prev {
+            left: 25px;
+        }
+
+
+        .lightbox-next {
+            right: 25px;
+        }
+
+
+        .image-counter {
+            position: fixed;
+            top: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+
+            background: rgba(0, 0, 0, .45);
+            padding: 7px 15px;
+            border-radius: 20px;
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+
+            background: #222;
+            color: white;
+
+            padding: 15px 22px;
+
+            border-radius: 10px;
+
+            transform: translateY(100px);
+            opacity: 0;
+
+            pointer-events: none;
+
+            transition: .4s;
+
+            z-index: 6000;
+        }
+
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width: 950px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+
+            .nav-links {
+                position: absolute;
+                top: 75px;
+                left: 0;
+
+                width: 100%;
+
+                background: white;
+
+                flex-direction: column;
+
+                padding: 25px;
+
+                display: none;
+
+                box-shadow:
+                    0 10px 20px rgba(0,0,0,.08);
+            }
+
+
+            .nav-links.show {
+                display: flex;
+            }
+
+
+            .tools-wrapper {
+                flex-direction: column;
+            }
+
+
+            .gallery-search {
+                width: 100%;
+            }
+
+
+            .gallery-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .gallery-item,
+            .gallery-item:nth-child(n) {
+                grid-column: span 1;
+            }
+
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(6) {
+                grid-column: span 2;
+            }
+
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .footer-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            section {
+                padding: 65px 0;
+            }
+
+
+            .gallery-hero {
+                min-height: 50vh;
+            }
+
+
+            .gallery-hero h1 {
+                font-size: 45px;
+            }
+
+
+            .section-title h2 {
+                font-size: 34px;
+            }
+
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .gallery-item,
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(6),
+            .gallery-item:nth-child(n) {
+                grid-column: span 1;
+            }
+
+
+            .gallery-item img {
+                min-height: 250px;
+            }
+
+
+            .stats-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .cta h2 {
+                font-size: 35px;
+            }
+
+
+            .filter-buttons {
+                width: 100%;
+            }
+
+
+            .filter-btn {
+                flex: 1;
+            }
+
+
+            .lightbox {
+                padding: 15px;
+            }
+
+
+            .lightbox-prev {
+                left: 10px;
+            }
+
+
+            .lightbox-next {
+                right: 10px;
+            }
+
+
+            .lightbox-arrow {
+                width: 42px;
+                height: 42px;
+            }
+
+
+            .lightbox-close {
+                right: 15px;
+                top: 15px;
+            }
+
+
+            .lightbox-title {
+                bottom: -35px;
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+    <div class="container navbar">
+
+        <a href="./index.html" class="logo">
+            Food<span>ie.</span>
+        </a>
+
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false">
+
+            ☰
+
+        </button>
+
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="./index.html">
+                    Home
+                </a>
+            </li>
+
+
+            <li>
+                <a href="./about.html">
+                    About
+                </a>
+            </li>
+
+
+            <li>
+                <a href="./menu.html">
+                    Menu
+                </a>
+            </li>
+
+
+            <li>
+                <a href="./gallery.html" class="active">
+                    Gallery
+                </a>
+            </li>
+
+
+            <li>
+                <a href="./contact.html">
+                    Contact
+                </a>
+            </li>
+
+
+            <li>
+                <a
+                    href="./reservation.html"
+                    class="nav-btn">
+
+                    Book a Table
+
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="gallery-hero">
+
+    <div class="container">
+
+        <div class="gallery-hero-content">
+
+            <span>
+                Foodie's Gallery
+            </span>
+
+            <h1>
+                A Taste Worth Seeing.
+            </h1>
+
+            <p>
+                Take a look inside Foodie and explore
+                our delicious dishes, beautiful dining
+                space and unforgettable moments.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SEARCH + FILTER
+===================================================== -->
+
+<section class="gallery-tools">
+
+    <div class="container">
+
+        <div class="tools-wrapper">
+
+            <div class="gallery-search">
+
+                <span>
+                    🔍
+                </span>
+
+                <input
+                    type="search"
+                    id="gallerySearch"
+                    placeholder="Search gallery..."
+                    aria-label="Search gallery">
+
+            </div>
+
+
+            <div class="filter-buttons">
+
+                <button
+                    class="filter-btn active"
+                    data-filter="all">
+
+                    All
+
+                </button>
+
+
+                <button
+                    class="filter-btn"
+                    data-filter="food">
+
+                    Food
+
+                </button>
+
+
+                <button
+                    class="filter-btn"
+                    data-filter="restaurant">
+
+                    Restaurant
+
+                </button>
+
+
+                <button
+                    class="filter-btn"
+                    data-filter="dessert">
+
+                    Desserts
+
+                </button>
+
+
+                <button
+                    class="filter-btn"
+                    data-filter="drinks">
+
+                    Drinks
+
+                </button>
+
+
+                <button
+                    class="filter-btn"
+                    data-filter="events">
+
+                    Events
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     GALLERY
+===================================================== -->
+
+<section class="gallery-section" id="gallery">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>
+                Our Moments
+            </span>
+
+            <h2>
+                Explore Foodie's World
+            </h2>
+
+            <p>
+                Every plate, every corner and every moment
+                tells a story. Explore some of our favorite
+                Foodie memories.
+            </p>
+
+        </div>
+
+
+        <div class="gallery-grid" id="galleryGrid">
+
+
+            <!-- IMAGE 1 -->
+
+            <article
+                class="gallery-item"
+                data-category="food"
+                data-title="Signature Beef Burger"
+                data-image="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=90">
+
+                <img
+                    src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85"
+                    alt="Signature Beef Burger"
+                    loading="lazy">
+
+                <div class="gallery-overlay">
+
+                    <span>
+                        Food
+                    </span>
+
+                    <h3>
+                        Signature Beef Burger
+                    </h3>
+
+                    <button
+                        class="view-btn"
+                        type="button">
+
+                        View Image
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- IMAGE 2 -->
+
+            <article
+                class="gallery-item"
+                data-category="food"
+                data-title="Fresh Italian Pizza"
+                data-image="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1600&q=90">
+
+                <img
+                    src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1200&q=85"
+                    alt="Fresh Italian Pizza"
+                    loading="lazy">
+
+                <div class="gallery-overlay">
+
+                    <span>
+                        Food
+                    </span>
+
+                    <h3>
+                        Fresh Italian Pizza
+                    </h3>
+
+                    <button
+                        class="view-btn"
+                        type="button">
+
+                        View Image
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- IMAGE 3 -->
+
+            <article
+                class="gallery-item"
+                data-category="dessert"
+                data-title="Chocolate Cake"
+                data-image="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=90">
+
+                <img
+                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85"
+                    alt="Chocolate Cake"
+                    loading="lazy">
+
+                <div class="gallery-overlay">
+
+                    <span>
+                        Dessert
+                    </span>
+
+                    <h3>
+                        Chocolate Cake
+                    </h3>
+
+                    <button
+                        class="view-btn"
+                        type="button">
+
+                        View Image
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- IMAGE 4 -->
+
+            <article
+                class="gallery-item"
+                data-category="drinks"
+                data-title="Fresh Lemon Drink"
+                data-image="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1600&q=90">
+
+                <img
+                    src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1200&q=85"
+                    alt="Fresh Lemon Drink"
+                    loading="lazy">
+
+                <div class="gallery-overlay">
+
+                    <span>
+                        Drinks
+                    </span>
+
+                    <h3>
+                        Fresh Lemon Drink
+                    </h3>
+
+                    <button
+                        class="view-btn"
+                        type="button">
+
+                        View Image
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- IMAGE 5 -->
+
+            <article
+                class="gallery-item"
+                data-category="restaurant"
+                data-title="Foodie Dining Area"
+                data-image="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=90">
+
+                <img
+                    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85"
+                    alt="Foodie Dining Area"
+                    loading="lazy">
+
+                <div class="gallery-overlay">
+
+                    <span>
+                        Restaurant
+                    </span>
+
+                    <h3>
+                        Foodie Dining Area
+                    </h3>
+
+                    <button
+                        class="view-btn"
+                        type="button">
+
+                        View Image
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- IMAGE 6 -->
+
+            <article
+                class="gallery-item"
+                data-category="food"
+                data-title="Creamy Pasta"
+                data-image="https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=1600&q=90">
+
+                <img
+                    src="https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=1200&q=85"
+                    alt="Creamy Pasta"
+                    loading="lazy">
+
+                <div class="gallery-overlay">
+
+                    <span>
+                        Food
+                    </span>
+
+                    <h3>
+                        Creamy Pasta
+                    </h3>
+
+                    <button
+                        class="view-btn"
+                        type="button">
+
+                        View Image
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- IMAGE 7 -->
+
+            <article
+                class="gallery-item"
+                data-category="dessert"
+                data-title="Classic Cheesecake"
+                data-image="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1600&q=90">
+
+                <img
+                    src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=85"
+                    alt="Classic Cheesecake"
+                    loading="lazy">
+
+                <div class="gallery-overlay">
+
+                    <span>
+                        Dessert
+                    </span>
+
+                    <h3>
+                        Classic Cheesecake
+                    </h3>
+
+                    <button
+                        class="view-btn"
+                        type="button">
+
+                        View Image
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- IMAGE 8 -->
+
+            <article
+                class="gallery-item"
+                data-category="drinks"
+                data-title="Strawberry Shake"
+                data-image="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=1600&q=90">
+
+                <img
+                    src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=1200&q=85"
+                    alt="Strawberry Shake"
+                    loading="lazy">
+
+                <div class="gallery-overlay">
+
+                    <span>
+                        Drinks
+                    </span>
+
+                    <h3>
+                        Strawberry Shake
+                    </h3>
+
+                    <button
+                        class="view-btn"
+                        type="button">
+
+                        View Image
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- IMAGE 9 -->
+
+            <article
+                class="gallery-item"
+                data-category="restaurant"
+                data-title="Elegant Restaurant Interior"
+                data-image="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1600&q=90">
+
+                <img
+                    src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=85"
+                    alt="Elegant Restaurant Interior"
+                    loading="lazy">
+
+                <div class="gallery-overlay">
+
+                    <span>
+                        Restaurant
+                    </span>
+
+                    <h3>
+                        Elegant Restaurant Interior
+                    </h3>
+
+                    <button
+                        class="view-btn"
+                        type="button">
+
+                        View Image
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- IMAGE 10 -->
+
+            <article
+                class="gallery-item"
+                data-category="events"
+                data-title="Special Foodie Event"
+                data-image="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=90">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85"
+                    alt="Special Foodie Event"
+                    loading="lazy">
+
+                <div class="gallery-overlay">
+
+                    <span>
+                        Events
+                    </span>
+
+                    <h3>
+                        Special Foodie Event
+                    </h3>
+
+                    <button
+                        class="view-btn"
+                        type="button">
+
+                        View Image
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- NO RESULTS -->
+
+            <div
+                class="no-results"
+                id="noResults">
+
+                <h3>
+                    No Images Found 😔
+                </h3>
+
+                <p>
+                    Try another search or select
+                    a different category.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     STATS
+===================================================== -->
+
+<section class="gallery-stats">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>
+                Foodie Experience
+            </span>
+
+            <h2>
+                More Than Just Food
+            </h2>
+
+            <p>
+                We create experiences that bring people
+                together around great food.
+            </p>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon">
+                    🍽️
+                </div>
+
+                <h3>
+                    50+
+                </h3>
+
+                <p>
+                    Delicious Dishes
+                </p>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon">
+                    👨‍🍳
+                </div>
+
+                <h3>
+                    12
+                </h3>
+
+                <p>
+                    Professional Chefs
+                </p>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon">
+                    ❤️
+                </div>
+
+                <h3>
+                    10K+
+                </h3>
+
+                <p>
+                    Happy Customers
+                </p>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <div class="stat-icon">
+                    ⭐
+                </div>
+
+                <h3>
+                    4.9
+                </h3>
+
+                <p>
+                    Average Rating
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <span>
+            Ready For A Great Meal?
+        </span>
+
+        <h2>
+            Your Table Is Waiting.
+        </h2>
+
+        <p>
+            Come visit Foodie and enjoy delicious food,
+            beautiful surroundings and unforgettable moments.
+        </p>
+
+        <a
+            href="index.html#reservation"
+            class="btn">
+
+            Book Your Table
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer id="contact">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+
+            <!-- ABOUT -->
+
+            <div class="footer-col">
+
+                <div class="footer-logo">
+                    Foodie.
+                </div>
+
+                <p>
+                    Delicious food, warm hospitality and
+                    memorable dining experiences.
+                </p>
+
+
+                <div class="socials">
+
+                    <a
+                        href="#"
+                        class="socialBtn"
+                        aria-label="Facebook">
+
+                        f
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="socialBtn"
+                        aria-label="X">
+
+                        𝕏
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="socialBtn"
+                        aria-label="Instagram">
+
+                        ◎
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="socialBtn"
+                        aria-label="LinkedIn">
+
+                        in
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="footer-col">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="./index.html">
+                            Home
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="./about.html">
+                            About Us
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="./menu.html">
+                            Our Menu
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="./gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="./contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- SERVICES -->
+
+            <div class="footer-col">
+
+                <h3>
+                    Services
+                </h3>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="./reservation.html">
+                            Table Reservation
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="./menu.html">
+                            Dine In
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="./menu.html">
+                            Take Away
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="./events.html">
+                            Private Events
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- HOURS -->
+
+            <div class="footer-col">
+
+                <h3>
+                    Opening Hours
+                </h3>
+
+                <p>
+                    Monday - Friday<br>
+                    10:00 AM - 11:00 PM
+                </p>
+
+                <br>
+
+                <p>
+                    Saturday - Sunday<br>
+                    09:00 AM - 12:00 AM
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            ©
+            <span id="year"></span>
+            Foodie Restaurant.
+            All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     LIGHTBOX
+===================================================== -->
+
+<div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Gallery image viewer">
+
+
+    <button
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="Close image viewer">
+
+        ×
+
+    </button>
+
+
+    <button
+        class="lightbox-arrow lightbox-prev"
+        id="lightboxPrev"
+        aria-label="Previous image">
+
+        ‹
+
+    </button>
+
+
+    <div class="lightbox-content">
+
+        <img
+            class="lightbox-image"
+            id="lightboxImage"
+            src=""
+            alt="">
+
+
+        <div
+            class="lightbox-title"
+            id="lightboxTitle">
+        </div>
+
+    </div>
+
+
+    <button
+        class="lightbox-arrow lightbox-next"
+        id="lightboxNext"
+        aria-label="Next image">
+
+        ›
+
+    </button>
+
+
+    <div
+        class="image-counter"
+        id="imageCounter">
+
+        1 / 1
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    /* =====================================================
+       MOBILE NAVIGATION
+    ===================================================== */
+
+    const menuToggle =
+        document.getElementById("menuToggle");
+
+    const navLinks =
+        document.getElementById("navLinks");
+
+
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen =
+            navLinks.classList.toggle("show");
+
+
+        menuToggle.textContent =
+            isOpen ? "✕" : "☰";
+
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            isOpen
+        );
+
+    });
+
+
+    document
+        .querySelectorAll(".nav-links a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("show");
+
+                menuToggle.textContent = "☰";
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            });
+
+        });
+
+
+    /* =====================================================
+       GALLERY FILTER
+    ===================================================== */
+
+    const filterButtons =
+        document.querySelectorAll(".filter-btn");
+
+    const galleryItems =
+        document.querySelectorAll(".gallery-item");
+
+    const searchInput =
+        document.getElementById("gallerySearch");
+
+    const noResults =
+        document.getElementById("noResults");
+
+
+    let selectedFilter = "all";
+
+
+    function filterGallery() {
+
+        const searchValue =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+
+        let visibleItems = 0;
+
+
+        galleryItems.forEach(item => {
+
+            const category =
+                item.dataset.category.toLowerCase();
+
+
+            const title =
+                item.dataset.title.toLowerCase();
+
+
+            const filterMatch =
+                selectedFilter === "all" ||
+                category === selectedFilter;
+
+
+            const searchMatch =
+                title.includes(searchValue) ||
+                category.includes(searchValue);
+
+
+            if (
+                filterMatch &&
+                searchMatch
+            ) {
+
+                item.classList.remove("hide");
+
+                visibleItems++;
+
+            } else {
+
+                item.classList.add("hide");
+
+            }
+
+        });
+
+
+        noResults.style.display =
+            visibleItems === 0
+                ? "block"
+                : "none";
+
+    }
+
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            filterButtons.forEach(btn => {
+
+                btn.classList.remove("active");
+
+            });
+
+
+            button.classList.add("active");
+
+
+            selectedFilter =
+                button.dataset.filter;
+
+
+            filterGallery();
+
+        });
+
+    });
+
+
+    searchInput.addEventListener(
+        "input",
+        filterGallery
+    );
+
+
+    /* =====================================================
+       LIGHTBOX
+    ===================================================== */
+
+    const lightbox =
+        document.getElementById("lightbox");
+
+    const lightboxImage =
+        document.getElementById("lightboxImage");
+
+    const lightboxTitle =
+        document.getElementById("lightboxTitle");
+
+    const lightboxClose =
+        document.getElementById("lightboxClose");
+
+    const lightboxPrev =
+        document.getElementById("lightboxPrev");
+
+    const lightboxNext =
+        document.getElementById("lightboxNext");
+
+    const imageCounter =
+        document.getElementById("imageCounter");
+
+
+    let currentImage = 0;
+
+
+    function getVisibleItems() {
+
+        return Array.from(galleryItems)
+            .filter(item =>
+                !item.classList.contains("hide")
+            );
+
+    }
+
+
+    function openLightbox(item) {
+
+        const visibleItems =
+            getVisibleItems();
+
+
+        currentImage =
+            visibleItems.indexOf(item);
+
+
+        if (currentImage === -1) {
+
+            currentImage = 0;
+
+        }
+
+
+        updateLightbox();
+
+        lightbox.classList.add("show");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    function updateLightbox() {
+
+        const visibleItems =
+            getVisibleItems();
+
+
+        if (!visibleItems.length) {
+
+            return;
+
+        }
+
+
+        const item =
+            visibleItems[currentImage];
+
+
+        const image =
+            item.dataset.image;
+
+
+        const title =
+            item.dataset.title;
+
+
+        lightboxImage.src = image;
+
+        lightboxImage.alt = title;
+
+        lightboxTitle.textContent = title;
+
+
+        imageCounter.textContent =
+            (currentImage + 1) +
+            " / " +
+            visibleItems.length;
+
+    }
+
+
+    function closeLightbox() {
+
+        lightbox.classList.remove("show");
+
+        document.body.style.overflow = "";
+
+        lightboxImage.src = "";
+
+    }
+
+
+    function showNextImage() {
+
+        const visibleItems =
+            getVisibleItems();
+
+
+        if (!visibleItems.length) {
+
+            return;
+
+        }
+
+
+        currentImage =
+            (currentImage + 1) %
+            visibleItems.length;
+
+
+        updateLightbox();
+
+    }
+
+
+    function showPreviousImage() {
+
+        const visibleItems =
+            getVisibleItems();
+
+
+        if (!visibleItems.length) {
+
+            return;
+
+        }
+
+
+        currentImage =
+            (currentImage - 1 +
+            visibleItems.length) %
+            visibleItems.length;
+
+
+        updateLightbox();
+
+    }
+
+
+    document
+        .querySelectorAll(".view-btn")
+        .forEach(button => {
+
+            button.addEventListener("click", event => {
+
+                event.stopPropagation();
+
+                const item =
+                    button.closest(".gallery-item");
+
+
+                openLightbox(item);
+
+            });
+
+        });
+
+
+    lightboxClose.addEventListener(
+        "click",
+        closeLightbox
+    );
+
+
+    lightboxNext.addEventListener(
+        "click",
+        showNextImage
+    );
+
+
+    lightboxPrev.addEventListener(
+        "click",
+        showPreviousImage
+    );
+
+
+    /* =====================================================
+       CLOSE LIGHTBOX WHEN CLICKING OUTSIDE IMAGE
+    ===================================================== */
+
+    lightbox.addEventListener("click", event => {
+
+        if (event.target === lightbox) {
+
+            closeLightbox();
+
+        }
+
+    });
+
+
+    /* =====================================================
+       KEYBOARD CONTROLS
+    ===================================================== */
+
+    document.addEventListener("keydown", event => {
+
+        if (!lightbox.classList.contains("show")) {
+
+            return;
+
+        }
+
+
+        if (event.key === "Escape") {
+
+            closeLightbox();
+
+        }
+
+
+        if (event.key === "ArrowRight") {
+
+            showNextImage();
+
+        }
+
+
+        if (event.key === "ArrowLeft") {
+
+            showPreviousImage();
+
+        }
+
+    });
+
+
+    /* =====================================================
+       SOCIAL BUTTONS
+    ===================================================== */
+
+    const toast =
+        document.getElementById("toast");
+
+
+    function showToast(message) {
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 2500);
+
+    }
+
+
+    document
+        .querySelectorAll(".socialBtn")
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                event => {
+
+                    event.preventDefault();
+
+                    showToast(
+                        "Social media link will be connected soon."
+                    );
+
+                }
+            );
+
+        });
+
+
+    /* =====================================================
+       CURRENT YEAR
+    ===================================================== */
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+
+    /* =====================================================
+       IMAGE LOADING FALLBACK
+    ===================================================== */
+
+    document
+        .querySelectorAll(".gallery-item img")
+        .forEach(image => {
+
+            image.addEventListener(
+                "error",
+                () => {
+
+                    image.src =
+                        "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1200&q=80";
+
+                }
+            );
+
+        });
+
+</script>
+
+
+</body>
+
+</html>

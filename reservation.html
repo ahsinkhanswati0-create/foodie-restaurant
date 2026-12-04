@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reservations | Foodie Restaurant</title>
+
+    <meta name="description"
+          content="Reserve your table at Foodie Restaurant and enjoy an unforgettable dining experience.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <style>
+
+        /* ==============================
+           GLOBAL
+        ============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            color: #171717;
+            background: #fff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title span {
+            color: #ff6b35;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(32px, 5vw, 46px);
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: #777;
+            max-width: 650px;
+            margin: 12px auto 0;
+        }
+
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 18px rgba(0, 0, 0, 0.07);
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .logo {
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #ff6b35;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ff6b35;
+        }
+
+        .nav-btn {
+            background: #ff6b35;
+            color: #fff !important;
+            padding: 11px 18px;
+            border-radius: 7px;
+        }
+
+        .nav-btn:hover {
+            background: #e95725;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+
+        /* ==============================
+           HERO
+        ============================== */
+
+        .reservation-hero {
+            min-height: 430px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(20, 20, 20, 0.63),
+                rgba(20, 20, 20, 0.63)),
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85")
+                center/cover no-repeat;
+            color: #fff;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .hero-content span {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero-content h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(42px, 7vw, 68px);
+            line-height: 1.1;
+            margin: 12px 0 18px;
+        }
+
+        .hero-content p {
+            max-width: 620px;
+            margin: auto;
+            color: #f4f4f4;
+            font-size: 17px;
+        }
+
+
+        /* ==============================
+           RESERVATION SECTION
+        ============================== */
+
+        .reservation-section {
+            padding: 90px 0;
+            background: #fff8f3;
+        }
+
+        .reservation-wrapper {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .reservation-info {
+            padding-top: 10px;
+        }
+
+        .reservation-info h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 40px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .reservation-info > p {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .reservation-image {
+            width: 100%;
+            height: 260px;
+            margin-top: 30px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+        }
+
+        .reservation-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .reservation-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .info-box {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 22px;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            min-width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #fff;
+            color: #ff6b35;
+            font-size: 21px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .info-box h4 {
+            margin-bottom: 3px;
+            font-size: 16px;
+        }
+
+        .info-box p {
+            color: #777;
+            font-size: 14px;
+        }
+
+
+        /* ==============================
+           FORM
+        ============================== */
+
+        .reservation-form {
+            background: #fff;
+            padding: 38px;
+            border-radius: 16px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+        }
+
+        .reservation-form h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 29px;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 13px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 15px 20px;
+            border: 0;
+            border-radius: 8px;
+            background: #ff6b35;
+            color: #fff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #e95725;
+            transform: translateY(-2px);
+        }
+
+        .form-message {
+            display: none;
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 7px;
+            background: #ecfdf3;
+            color: #18794e;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+
+        /* ==============================
+           EXPERIENCE SECTION
+        ============================== */
+
+        .experience-section {
+            padding: 90px 0;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .experience-card {
+            padding: 35px 28px;
+            text-align: center;
+            border: 1px solid #eee;
+            border-radius: 14px;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
+        }
+
+        .experience-card-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .experience-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .experience-card:hover
+        .experience-card-image img {
+            transform: scale(1.06);
+        }
+
+        .experience-card .icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .experience-card h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .experience-card p {
+            color: #777;
+            font-size: 14px;
+        }
+
+
+        /* ==============================
+           CTA
+        ============================== */
+
+        .cta {
+            padding: 90px 0;
+            background:
+                linear-gradient(rgba(17, 17, 17, 0.82),
+                rgba(17, 17, 17, 0.82)),
+                url("https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1800&q=85")
+                center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(30px, 5vw, 44px);
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #bbb;
+            max-width: 620px;
+            margin: auto auto 25px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 13px 24px;
+            border-radius: 7px;
+            background: #ff6b35;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #ff9f1c;
+        }
+
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            background: #111;
+            color: #fff;
+            padding: 65px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 45px;
+        }
+
+        .footer-logo {
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: #ff6b35;
+        }
+
+        .footer-about p {
+            color: #999;
+            max-width: 300px;
+            font-size: 14px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .socials a {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #333;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .socials a:hover {
+            background: #ff6b35;
+            border-color: #ff6b35;
+        }
+
+        .footer-col h3 {
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #999;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b35;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #292929;
+            padding-top: 20px;
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+        }
+
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                background: #fff;
+                padding: 15px 5%;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 13px 0;
+            }
+
+            .nav-btn {
+                text-align: center;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .reservation-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .reservation-hero {
+                min-height: 360px;
+            }
+
+            .reservation-section,
+            .experience-section {
+                padding: 65px 0;
+            }
+
+            .reservation-form {
+                padding: 25px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reservation-image {
+                height: 220px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- ==============================
+         HEADER
+    ============================== -->
+
+    <header>
+
+        <div class="container navbar">
+
+            <a href="./index.html" class="logo">
+                Food<span>ie.</span>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open Menu">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="./index.html">
+                    Home
+                </a>
+
+                <a href="./about.html">
+                    About
+                </a>
+
+                <a href="./menu.html">
+                    Menu
+                </a>
+
+                <a href="./gallery.html">
+                    Gallery
+                </a>
+
+                <a href="./contact.html">
+                    Contact
+                </a>
+
+                <a href="./reservation.html"
+                   class="nav-btn active">
+                    Book a Table
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==============================
+         HERO
+    ============================== -->
+
+    <section class="reservation-hero">
+
+        <div class="container">
+
+            <div class="hero-content">
+
+                <span>
+                    Reserve Your Table
+                </span>
+
+                <h1>
+                    Your Table Is Waiting
+                </h1>
+
+                <p>
+                    Make your dining experience special.
+                    Reserve your table at Foodie Restaurant
+                    and enjoy delicious food in a warm atmosphere.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         RESERVATION SECTION
+    ============================== -->
+
+    <section class="reservation-section">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    Book With Us
+                </span>
+
+                <h2>
+                    Make a Reservation
+                </h2>
+
+                <p>
+                    Fill out the form below and our team will
+                    prepare the perfect table for you.
+                </p>
+
+            </div>
+
+
+            <div class="reservation-wrapper">
+
+
+                <!-- INFORMATION -->
+
+                <div class="reservation-info">
+
+                    <h2>
+                        Let's Make Your
+                        Visit Special
+                    </h2>
+
+                    <p>
+                        Whether you're planning a family dinner,
+                        a romantic evening, or a special celebration,
+                        Foodie is ready to welcome you.
+                    </p>
+
+
+                    <div class="info-box">
+
+                        <div class="info-icon">
+                            📍
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                Our Location
+                            </h4>
+
+                            <p>
+                                Main Food Street,
+                                Abbottabad, Pakistan
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <div class="info-icon">
+                            🕐
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                Opening Hours
+                            </h4>
+
+                            <p>
+                                Monday - Sunday:
+                                11:00 AM - 11:00 PM
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <div class="info-icon">
+                            📞
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                Call Us
+                            </h4>
+
+                            <p>
+                                +92 300 1234567
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <div class="info-icon">
+                            ✉
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                Email Us
+                            </h4>
+
+                            <p>
+                                hello@foodierestaurant.com
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESERVATION IMAGE -->
+
+                    <div class="reservation-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1000&q=85"
+                            alt="Foodie Restaurant dining table"
+                            loading="lazy">
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORM -->
+
+                <div class="reservation-form">
+
+                    <h3>
+                        Reservation Details
+                    </h3>
+
+                    <form id="reservationForm">
+
+                        <div class="form-grid">
+
+
+                            <div class="form-group">
+
+                                <label for="name">
+                                    Full Name
+                                </label>
+
+                                <input type="text"
+                                       id="name"
+                                       placeholder="Enter your name"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="phone">
+                                    Phone Number
+                                </label>
+
+                                <input type="tel"
+                                       id="phone"
+                                       placeholder="Enter your phone"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="email">
+                                    Email Address
+                                </label>
+
+                                <input type="email"
+                                       id="email"
+                                       placeholder="Enter your email"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="guests">
+                                    Number of Guests
+                                </label>
+
+                                <select id="guests" required>
+
+                                    <option value="">
+                                        Select guests
+                                    </option>
+
+                                    <option>
+                                        1 Guest
+                                    </option>
+
+                                    <option>
+                                        2 Guests
+                                    </option>
+
+                                    <option>
+                                        3 Guests
+                                    </option>
+
+                                    <option>
+                                        4 Guests
+                                    </option>
+
+                                    <option>
+                                        5 Guests
+                                    </option>
+
+                                    <option>
+                                        6 Guests
+                                    </option>
+
+                                    <option>
+                                        7 Guests
+                                    </option>
+
+                                    <option>
+                                        8+ Guests
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="date">
+                                    Reservation Date
+                                </label>
+
+                                <input type="date"
+                                       id="date"
+                                       required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="time">
+                                    Reservation Time
+                                </label>
+
+                                <select id="time" required>
+
+                                    <option value="">
+                                        Select time
+                                    </option>
+
+                                    <option>
+                                        11:00 AM
+                                    </option>
+
+                                    <option>
+                                        12:00 PM
+                                    </option>
+
+                                    <option>
+                                        01:00 PM
+                                    </option>
+
+                                    <option>
+                                        02:00 PM
+                                    </option>
+
+                                    <option>
+                                        05:00 PM
+                                    </option>
+
+                                    <option>
+                                        06:00 PM
+                                    </option>
+
+                                    <option>
+                                        07:00 PM
+                                    </option>
+
+                                    <option>
+                                        08:00 PM
+                                    </option>
+
+                                    <option>
+                                        09:00 PM
+                                    </option>
+
+                                    <option>
+                                        10:00 PM
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group full">
+
+                                <label for="occasion">
+                                    Special Occasion
+                                </label>
+
+                                <select id="occasion">
+
+                                    <option value="">
+                                        Select an occasion
+                                    </option>
+
+                                    <option>
+                                        Birthday
+                                    </option>
+
+                                    <option>
+                                        Anniversary
+                                    </option>
+
+                                    <option>
+                                        Family Dinner
+                                    </option>
+
+                                    <option>
+                                        Business Dinner
+                                    </option>
+
+                                    <option>
+                                        Other
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group full">
+
+                                <label for="message">
+                                    Special Requests
+                                </label>
+
+                                <textarea id="message"
+                                          placeholder="Tell us about any special requests..."></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <button type="submit"
+                                class="submit-btn">
+                            Confirm Reservation
+                        </button>
+
+
+                        <div class="form-message"
+                             id="formMessage">
+
+                            Your reservation request
+                            has been received!
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         EXPERIENCE SECTION
+    ============================== -->
+
+    <section class="experience-section">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    Why Choose Foodie
+                </span>
+
+                <h2>
+                    More Than Just Dinner
+                </h2>
+
+                <p>
+                    We focus on creating memorable moments
+                    along with delicious food.
+                </p>
+
+            </div>
+
+
+            <div class="experience-grid">
+
+
+                <div class="experience-card">
+
+                    <div class="experience-card-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+                            alt="Delicious Food"
+                            loading="lazy">
+
+                    </div>
+
+                    <div class="icon">
+                        🍽️
+                    </div>
+
+                    <h3>
+                        Delicious Food
+                    </h3>
+
+                    <p>
+                        Fresh ingredients and carefully
+                        prepared dishes made for every guest.
+                    </p>
+
+                </div>
+
+
+                <div class="experience-card">
+
+                    <div class="experience-card-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=900&q=85"
+                            alt="Restaurant Atmosphere"
+                            loading="lazy">
+
+                    </div>
+
+                    <div class="icon">
+                        ✨
+                    </div>
+
+                    <h3>
+                        Warm Atmosphere
+                    </h3>
+
+                    <p>
+                        Relax in a welcoming environment
+                        designed for memorable dining.
+                    </p>
+
+                </div>
+
+
+                <div class="experience-card">
+
+                    <div class="experience-card-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=85"
+                            alt="Restaurant Service"
+                            loading="lazy">
+
+                    </div>
+
+                    <div class="icon">
+                        ❤️
+                    </div>
+
+                    <h3>
+                        Great Service
+                    </h3>
+
+                    <p>
+                        Our friendly team is always ready
+                        to make your visit comfortable.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         CTA
+    ============================== -->
+
+    <section class="cta">
+
+        <div class="container">
+
+            <h2>
+                Looking for Something Delicious?
+            </h2>
+
+            <p>
+                Explore our carefully crafted menu
+                before your visit.
+            </p>
+
+            <a href="menu.html"
+               class="cta-btn">
+                Explore Our Menu
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         FOOTER
+    ============================== -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+
+                <!-- ABOUT -->
+
+                <div class="footer-about">
+
+                    <div class="footer-logo">
+                        Food<span>ie.</span>
+                    </div>
+
+                    <p>
+                        A place where delicious food,
+                        warm hospitality, and memorable
+                        moments come together.
+                    </p>
+
+                    <div class="socials">
+
+                        <a href="#"
+                           aria-label="Facebook">
+                            f
+                        </a>
+
+                        <a href="#"
+                           aria-label="Instagram">
+                            ◎
+                        </a>
+
+                        <a href="#"
+                           aria-label="Twitter">
+                            𝕏
+                        </a>
+
+                        <a href="#"
+                           aria-label="YouTube">
+                            ▶
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK LINKS -->
+
+                <div class="footer-col">
+
+                    <h3>
+                        Quick Links
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="./index.html">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="./about.html">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="./menu.html">
+                                Our Menu
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="./gallery.html">
+                                Gallery
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="./contact.html">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- SERVICES -->
+
+                <div class="footer-col">
+
+                    <h3>
+                        Services
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="./reservation.html">
+                                Table Reservation
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="./menu.html">
+                                Dine In
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="./menu.html">
+                                Take Away
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="./events.html">
+                                Private Events
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- OPENING HOURS -->
+
+                <div class="footer-col">
+
+                    <h3>
+                        Opening Hours
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            Monday - Friday
+                        </li>
+
+                        <li>
+                            11:00 AM - 11:00 PM
+                        </li>
+
+                        <li>
+                            Saturday - Sunday
+                        </li>
+
+                        <li>
+                            12:00 PM - 12:00 AM
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                © <span id="year"></span>
+                Foodie Restaurant.
+                All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    ============================== -->
+
+    <script>
+
+        /* Mobile Navigation */
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+
+            navLinks.classList.toggle("show");
+
+        });
+
+
+        /* Current Year */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        /* Minimum Reservation Date */
+
+        const dateInput =
+            document.getElementById("date");
+
+        const today =
+            new Date().toISOString().split("T")[0];
+
+        dateInput.min = today;
+
+
+        /* Reservation Form */
+
+        const reservationForm =
+            document.getElementById("reservationForm");
+
+        const formMessage =
+            document.getElementById("formMessage");
+
+        reservationForm.addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                formMessage.style.display = "block";
+
+                formMessage.textContent =
+                    "Thank you! Your reservation request has been received.";
+
+                reservationForm.reset();
+
+                dateInput.min = today;
+
+                setTimeout(() => {
+
+                    formMessage.style.display = "none";
+
+                }, 5000);
+
+            }
+        );
+
+
+        /* Close Mobile Menu */
+
+        document.querySelectorAll(".nav-links a")
+            .forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    navLinks.classList.remove("show");
+
+                });
+
+            });
+
+    </script>
+
+</body>
+
+</html>

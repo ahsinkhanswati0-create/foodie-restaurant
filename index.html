@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie | Delicious Food & Fine Dining</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --secondary: #ff9f1c;
+            --dark: #171717;
+            --dark2: #222;
+            --light: #fff;
+            --gray: #777;
+            --bg: #fff8f3;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--dark);
+            background: #fff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,.08);
+        }
+
+        .navbar {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white !important;
+            padding: 11px 20px;
+            border-radius: 30px;
+        }
+
+        .nav-btn:hover {
+            background: var(--dark);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80")
+                center/cover;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-content small {
+            color: #ffd166;
+            font-size: 17px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(45px, 7vw, 80px);
+            line-height: 1.05;
+            margin: 15px 0;
+        }
+
+        .hero-content h1 span {
+            color: #ff9f1c;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #eee;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 30px;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            margin-left: 10px;
+        }
+
+        /* ================= GENERAL ================= */
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            margin: 8px 0;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* ================= FEATURES ================= */
+
+        .features {
+            background: var(--bg);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.06);
+            transition: .3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .feature-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img img {
+            height: 480px;
+            object-fit: cover;
+            border-radius: 25px;
+        }
+
+        .about-text span {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .about-text h2 {
+            font-size: 45px;
+            line-height: 1.15;
+            margin: 12px 0 20px;
+        }
+
+        .about-text p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats {
+            background: var(--dark);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            gap: 20px;
+        }
+
+        .stat h3 {
+            font-size: 45px;
+            color: var(--secondary);
+        }
+
+        .stat p {
+            color: #bbb;
+        }
+
+        /* ================= MENU ================= */
+
+        .menu-section {
+            background: var(--bg);
+        }
+
+        .menu-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,.06);
+            transition: .3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .food-card img {
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .food-info {
+            padding: 20px;
+        }
+
+        .food-info h3 {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .price {
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .food-info p {
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        /* ================= OFFER ================= */
+
+        .offer {
+            background:
+                linear-gradient(rgba(255,107,53,.88), rgba(255,107,53,.88)),
+                url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1500&q=80")
+                center/cover;
+            color: white;
+            text-align: center;
+        }
+
+        .offer h2 {
+            font-size: 48px;
+            margin: 10px 0;
+        }
+
+        .offer p {
+            max-width: 650px;
+            margin: auto auto 25px;
+        }
+
+        /* ================= GALLERY ================= */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            height: 240px;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            height: 100%;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* ================= TESTIMONIAL ================= */
+
+        .testimonials {
+            background: var(--bg);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.05);
+        }
+
+        .stars {
+            color: #ffb703;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial p {
+            color: var(--gray);
+            margin-bottom: 18px;
+        }
+
+        .testimonial h4 {
+            color: var(--primary);
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact-box {
+            background: var(--dark);
+            color: white;
+            border-radius: 25px;
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-box h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            color: #ccc;
+        }
+
+        .contact-details div {
+            margin: 15px 0;
+        }
+
+        .contact-details strong {
+            color: var(--secondary);
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #111;
+            color: white;
+            padding: 70px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .footer-logo {
+            font-size: 30px;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            color: #aaa;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin: 10px 0;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            transition: .3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .socials a {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #222;
+            transition: .3s;
+        }
+
+        .socials a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            border-top: 1px solid #292929;
+            margin-top: 45px;
+            padding-top: 20px;
+            text-align: center;
+            color: #777;
+        }
+
+        /* ================= MODAL ================= */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .modal-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .modal-box .btn {
+            width: 100%;
+            border: none;
+        }
+
+        /* ================= LIGHTBOX ================= */
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            padding: 30px;
+        }
+
+        .lightbox.show {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 900px;
+            max-height: 85vh;
+            width: auto;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        /* ================= TOAST ================= */
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #222;
+            color: white;
+            padding: 15px 22px;
+            border-radius: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: .4s;
+            z-index: 5000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 900px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 25px;
+                display: none;
+                box-shadow: 0 10px 20px rgba(0,0,0,.08);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .feature-grid,
+            .menu-grid,
+            .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid,
+            .contact-box {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            section {
+                padding: 65px 0;
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .btn-outline {
+                margin: 10px 0 0;
+            }
+
+            .feature-grid,
+            .menu-grid,
+            .testimonial-grid,
+            .stats-grid,
+            .footer-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2,
+            .about-text h2 {
+                font-size: 34px;
+            }
+
+            .contact-box {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="index.html" class="logo">
+            Food<span>ie.</span>
+        </a>
+
+        <div class="menu-toggle" id="menuToggle">☰</div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="./index.html" class="active">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./menu.html">Menu</a></li>
+            <li><a href="./gallery.html">Gallery</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+            <li>
+                <a href="./reservation.html" class="nav-btn bookBtn">Book a Table</a>
+            </li>
+        </ul>
+
+    </div>
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <small>Welcome to Foodie</small>
+
+            <h1>
+                Taste The <span>Best</span><br>
+                Food In Town.
+            </h1>
+
+            <p>
+                Fresh ingredients, unforgettable flavors and a dining
+                experience made especially for you.
+            </p>
+
+            <a href="./menu.html" class="btn">
+                Explore Menu
+            </a>
+
+            <a href="./about.html" class="btn btn-outline">
+                Discover Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="container">
+
+        <div class="section-title">
+            <span>Why Foodie</span>
+            <h2>More Than Just Food</h2>
+            <p>
+                We create delicious moments using quality ingredients
+                and passionate cooking.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🥗</div>
+                <h3>Fresh Ingredients</h3>
+                <p>
+                    We carefully select fresh and quality ingredients
+                    for every dish.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🍳</div>
+                <h3>Expert Chefs</h3>
+                <p>
+                    Our talented chefs turn simple ingredients into
+                    unforgettable meals.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">❤️</div>
+                <h3>Made With Love</h3>
+                <p>
+                    Every plate is prepared with passion, creativity
+                    and attention to detail.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section>
+
+    <div class="container about-grid">
+
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=80" alt="Foodie Restaurant">
+        </div>
+
+        <div class="about-text">
+
+            <span>Our Story</span>
+
+            <h2>
+                Creating Delicious Memories Since Day One.
+            </h2>
+
+            <p>
+                Foodie is more than a restaurant. It is a place where
+                people come together, share stories and enjoy amazing food.
+            </p>
+
+            <p>
+                From our kitchen to your table, we focus on fresh
+                ingredients, creative recipes and warm hospitality.
+            </p>
+
+            <a href="about.html" class="btn">
+                Read Our Story
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+    <div class="container stats-grid">
+
+        <div class="stat">
+            <h3 data-count="15">0</h3>
+            <p>Years Experience</p>
+        </div>
+
+        <div class="stat">
+            <h3 data-count="50">0</h3>
+            <p>Food Items</p>
+        </div>
+
+        <div class="stat">
+            <h3 data-count="25">0</h3>
+            <p>Expert Chefs</p>
+        </div>
+
+        <div class="stat">
+            <h3 data-count="10000">0</h3>
+            <p>Happy Customers</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MENU ================= -->
+
+<section class="menu-section" id="menu">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>Our Menu</span>
+
+            <h2>Popular Dishes</h2>
+
+            <p>
+                Discover some of our customer's favorite dishes.
+            </p>
+
+        </div>
+
+
+        <div class="menu-filter">
+
+            <button class="filter-btn active" data-filter="all">
+                All
+            </button>
+
+            <button class="filter-btn" data-filter="main">
+                Main Course
+            </button>
+
+            <button class="filter-btn" data-filter="pizza">
+                Pizza
+            </button>
+
+            <button class="filter-btn" data-filter="dessert">
+                Dessert
+            </button>
+
+        </div>
+
+
+        <div class="menu-grid">
+
+            <div class="food-card" data-category="main">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80">
+
+                <div class="food-info">
+                    <h3>
+                        Fresh Salad
+                        <span class="price">$12</span>
+                    </h3>
+
+                    <p>
+                        Fresh vegetables with our special dressing.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="food-card" data-category="pizza">
+                <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80">
+
+                <div class="food-info">
+                    <h3>
+                        Italian Pizza
+                        <span class="price">$16</span>
+                    </h3>
+
+                    <p>
+                        Crispy crust with cheese and fresh toppings.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="food-card" data-category="main">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80">
+
+                <div class="food-info">
+                    <h3>
+                        Pasta
+                        <span class="price">$15</span>
+                    </h3>
+
+                    <p>
+                        Creamy pasta prepared with premium ingredients.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="food-card" data-category="main">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80">
+
+                <div class="food-info">
+                    <h3>
+                        Grilled Steak
+                        <span class="price">$25</span>
+                    </h3>
+
+                    <p>
+                        Tender grilled steak with fresh vegetables.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="food-card" data-category="pizza">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80">
+
+                <div class="food-info">
+                    <h3>
+                        Cheese Pizza
+                        <span class="price">$18</span>
+                    </h3>
+
+                    <p>
+                        Extra cheese, herbs and our signature sauce.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="food-card" data-category="dessert">
+                <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=80">
+
+                <div class="food-info">
+                    <h3>
+                        Sweet Dessert
+                        <span class="price">$9</span>
+                    </h3>
+
+                    <p>
+                        A delicious sweet ending to your meal.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= OFFER ================= -->
+
+<section class="offer">
+
+    <div class="container">
+
+        <span>Special Offer</span>
+
+        <h2>20% OFF Your First Visit</h2>
+
+        <p>
+            Experience the Foodie difference and enjoy a special
+            discount on your first dining experience.
+        </p>
+
+        <button class="btn" id="offerBtn">
+            Book Your Table
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= GALLERY ================= -->
+
+<section id="gallery">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>Foodie Gallery</span>
+
+            <h2>A Taste Of Our World</h2>
+
+            <p>
+                Take a look at our restaurant, food and unforgettable moments.
+            </p>
+
+        </div>
+
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80">
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80">
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80">
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=80">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TESTIMONIALS ================= -->
+
+<section class="testimonials">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>Testimonials</span>
+
+            <h2>What Our Guests Say</h2>
+
+        </div>
+
+
+        <div class="testimonial-grid">
+
+            <div class="testimonial">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    "Amazing food, beautiful atmosphere and excellent
+                    service. Definitely coming back!"
+                </p>
+
+                <h4>— Sarah</h4>
+
+            </div>
+
+
+            <div class="testimonial">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    "Foodie is now one of my favorite restaurants.
+                    Everything tasted fresh and delicious."
+                </p>
+
+                <h4>— James</h4>
+
+            </div>
+
+
+            <div class="testimonial">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    "The perfect place for dinner with family and friends.
+                    Highly recommended!"
+                </p>
+
+                <h4>— Emily</h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="contact-box">
+
+            <div>
+
+                <span style="color:#ff9f1c;">Get In Touch</span>
+
+                <h2>Let's Make Your Next Meal Special.</h2>
+
+                <p>
+                    Visit Foodie and enjoy delicious food in a warm
+                    and welcoming environment.
+                </p>
+
+            </div>
+
+
+            <div class="contact-details">
+
+                <div>
+                    <strong>📍 Address</strong><br>
+                    Main Food Street, Islamabad
+                </div>
+
+                <div>
+                    <strong>📞 Phone</strong><br>
+                    +92 300 1234567
+                </div>
+
+                <div>
+                    <strong>✉ Email</strong><br>
+                    hello@foodie.com
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-col">
+
+                <div class="footer-logo">
+                    Foodie.
+                </div>
+
+                <p>
+                    Delicious food, warm hospitality and memorable
+                    dining experiences.
+                </p>
+
+                <div class="socials">
+
+                    <a href="#" class="socialBtn">f</a>
+                    <a href="#" class="socialBtn">𝕏</a>
+                    <a href="#" class="socialBtn">◎</a>
+                    <a href="#" class="socialBtn">in</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Quick Links</h3>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="./index.html">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="./about.html">About Us</a>
+                    </li>
+
+                    <li>
+                        <a href="./menu.html">Our Menu</a>
+                    </li>
+
+                    <li>
+                        <a href="./gallery.html">Gallery</a>
+                    </li>
+
+                    <li>
+                        <a href="./contact.html">Contact</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Services</h3>
+
+                <ul class="footer-links">
+
+                    <li><a href="./reservation.html">Table Reservation</a></li>
+                    <li><a href="./menu.html">Dine In</a></li>
+                    <li><a href="./menu.html">Take Away</a></li>
+                    <li><a href="./events.html">Private Events</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Opening Hours</h3>
+
+                <p>
+                    Monday - Friday<br>
+                    10:00 AM - 11:00 PM
+                </p>
+
+                <br>
+
+                <p>
+                    Saturday - Sunday<br>
+                    09:00 AM - 12:00 AM
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © <span id="year"></span> Foodie Restaurant.
+            All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= RESERVATION MODAL ================= -->
+
+<div class="modal" id="reservation">
+
+    <div class="modal-box">
+
+        <span class="close-modal" id="closeModal">&times;</span>
+
+        <h2>Book Your Table</h2>
+
+        <form id="reservationForm">
+
+            <div class="form-group">
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Your Name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <input
+                    type="date"
+                    id="date"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <input
+                    type="time"
+                    id="time"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+
+                <select id="guests" required>
+
+                    <option value="">Number of Guests</option>
+                    <option>1 Guest</option>
+                    <option>2 Guests</option>
+                    <option>3 Guests</option>
+                    <option>4 Guests</option>
+                    <option>5 Guests</option>
+                    <option>6+ Guests</option>
+
+                </select>
+
+            </div>
+
+            <button class="btn" type="submit">
+                Confirm Reservation
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= LIGHTBOX ================= -->
+
+<div class="lightbox" id="lightbox">
+
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+
+    <img id="lightboxImg" src="" alt="Gallery">
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    /* Mobile Menu */
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("show");
+        });
+
+    });
+
+
+    /* Reservation Modal */
+
+    const modal = document.getElementById("reservation");
+    const closeModal = document.getElementById("closeModal");
+
+    function openReservation() {
+        modal.classList.add("show");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeReservation() {
+        modal.classList.remove("show");
+        document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".bookBtn, #offerBtn").forEach(btn => {
+
+        btn.addEventListener("click", function(e) {
+
+            e.preventDefault();
+
+            openReservation();
+
+        });
+
+    });
+
+    closeModal.addEventListener("click", closeReservation);
+
+    modal.addEventListener("click", function(e) {
+
+        if (e.target === modal) {
+            closeReservation();
+        }
+
+    });
+
+
+    /* Open reservation automatically from about.html */
+
+    function checkReservationHash() {
+
+        if (window.location.hash === "#reservation") {
+            openReservation();
+        }
+
+    }
+
+    checkReservationHash();
+
+    window.addEventListener("hashchange", checkReservationHash);
+
+
+    /* Reservation Form */
+
+    const reservationForm =
+        document.getElementById("reservationForm");
+
+    reservationForm.addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const booking = {
+
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            date: document.getElementById("date").value,
+            time: document.getElementById("time").value,
+            guests: document.getElementById("guests").value
+
+        };
+
+        localStorage.setItem(
+            "foodieBooking",
+            JSON.stringify(booking)
+        );
+
+        closeReservation();
+
+        showToast(
+            "Your table has been booked successfully! 🎉"
+        );
+
+        reservationForm.reset();
+
+        history.replaceState(
+            null,
+            null,
+            window.location.pathname
+        );
+
+    });
+
+
+    /* Menu Filter */
+
+    const filterButtons =
+        document.querySelectorAll(".filter-btn");
+
+    const foodCards =
+        document.querySelectorAll(".food-card");
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            filterButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            button.classList.add("active");
+
+            const filter = button.dataset.filter;
+
+            foodCards.forEach(card => {
+
+                if (
+                    filter === "all" ||
+                    card.dataset.category === filter
+                ) {
+
+                    card.style.display = "block";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        });
+
+    });
+
+
+    /* Gallery Lightbox */
+
+    const lightbox =
+        document.getElementById("lightbox");
+
+    const lightboxImg =
+        document.getElementById("lightboxImg");
+
+    const lightboxClose =
+        document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".gallery-item img")
+        .forEach(img => {
+
+            img.addEventListener("click", () => {
+
+                lightboxImg.src = img.src;
+
+                lightbox.classList.add("show");
+
+            });
+
+        });
+
+    lightboxClose.addEventListener("click", () => {
+
+        lightbox.classList.remove("show");
+
+    });
+
+    lightbox.addEventListener("click", e => {
+
+        if (e.target === lightbox) {
+            lightbox.classList.remove("show");
+        }
+
+    });
+
+
+    /* Stats Counter */
+
+    const counters =
+        document.querySelectorAll("[data-count]");
+
+    let counterStarted = false;
+
+    function startCounters() {
+
+        if (counterStarted) return;
+
+        const statsSection =
+            document.querySelector(".stats");
+
+        const position =
+            statsSection.getBoundingClientRect().top;
+
+        if (position < window.innerHeight - 100) {
+
+            counterStarted = true;
+
+            counters.forEach(counter => {
+
+                const target =
+                    Number(counter.dataset.count);
+
+                let current = 0;
+
+                const increment =
+                    Math.max(1, Math.ceil(target / 80));
+
+                const timer = setInterval(() => {
+
+                    current += increment;
+
+                    if (current >= target) {
+
+                        current = target;
+
+                        clearInterval(timer);
+
+                    }
+
+                    counter.textContent =
+                        current.toLocaleString() + "+";
+
+                }, 20);
+
+            });
+
+        }
+
+    }
+
+    window.addEventListener("scroll", startCounters);
+
+    startCounters();
+
+
+    /* Toast */
+
+    function showToast(message) {
+
+        const toast =
+            document.getElementById("toast");
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 3500);
+
+    }
+
+
+    /* Social Buttons */
+
+    document.querySelectorAll(".socialBtn")
+        .forEach(btn => {
+
+            btn.addEventListener("click", e => {
+
+                e.preventDefault();
+
+                showToast(
+                    "Social media link will be connected soon."
+                );
+
+            });
+
+        });
+
+
+    /* Footer Service Links */
+
+    document.querySelectorAll(".footer-links a")
+        .forEach(link => {
+
+            link.addEventListener("click", function(e) {
+
+                const href = this.getAttribute("href");
+
+                if (href === "#reservation") {
+
+                    e.preventDefault();
+
+                    openReservation();
+
+                }
+
+            });
+
+        });
+
+
+    /* Escape Key */
+
+    document.addEventListener("keydown", e => {
+
+        if (e.key === "Escape") {
+
+            closeReservation();
+
+            lightbox.classList.remove("show");
+
+        }
+
+    });
+
+
+    /* Current Year */
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+</script>
+
+</body>
+</html>

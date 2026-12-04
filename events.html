@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Private Events | Foodie Restaurant</title>
+
+    <meta name="description"
+          content="Host unforgettable private events, birthdays, corporate gatherings and celebrations at Foodie Restaurant.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <style>
+
+        /* ==============================
+           GLOBAL
+        ============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            color: #171717;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+
+        /* ==============================
+           COLORS
+        ============================== */
+
+        :root {
+            --primary: #ff6b35;
+            --secondary: #ff9f1c;
+            --dark: #171717;
+            --gray: #777;
+            --light: #fff8f3;
+            --white: #ffffff;
+            --border: #eeeeee;
+        }
+
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 3px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .navbar {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white !important;
+            padding: 12px 20px;
+            border-radius: 30px;
+        }
+
+        .nav-btn:hover {
+            background: var(--dark) !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+
+        /* ==============================
+           HERO
+        ============================== */
+
+        .hero {
+            min-height: 560px;
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.62),
+                    rgba(0, 0, 0, 0.62)
+                ),
+                url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1800&q=85")
+                center/cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .hero-content .tag {
+            display: inline-block;
+            color: #ffd6c7;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(42px, 6vw, 76px);
+            line-height: 1.08;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: auto;
+            color: #eeeeee;
+            font-size: 18px;
+        }
+
+        .hero-buttons {
+            margin-top: 32px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 27px;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255,255,255,0.7);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+
+        /* ==============================
+           SECTION
+        ============================== */
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .section-heading .small-title {
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: var(--gray);
+        }
+
+
+        /* ==============================
+           INTRO
+        ============================== */
+
+        .intro {
+            background: var(--light);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .intro-image {
+            position: relative;
+        }
+
+        .intro-image img {
+            height: 470px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .experience-badge {
+            position: absolute;
+            right: -25px;
+            bottom: 30px;
+            width: 145px;
+            height: 145px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 8px solid white;
+        }
+
+        .experience-badge strong {
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+        }
+
+        .intro-content h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 43px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .intro-content p {
+            color: var(--gray);
+            margin-bottom: 18px;
+        }
+
+        .feature-list {
+            margin-top: 25px;
+            display: grid;
+            gap: 13px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .feature-list span {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffe6dc;
+            color: var(--primary);
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+
+        /* ==============================
+           EVENT CARDS
+        ============================== */
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .event-card {
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            background: white;
+            transition: 0.35s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.11);
+        }
+
+        .event-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .event-image img {
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .event-card:hover .event-image img {
+            transform: scale(1.07);
+        }
+
+        .event-content {
+            padding: 27px;
+        }
+
+        .event-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #fff0e9;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 17px;
+        }
+
+        .event-content h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .event-content p {
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+
+        /* ==============================
+           PACKAGES
+        ============================== */
+
+        .packages {
+            background: var(--light);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .package-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 35px 30px;
+            text-align: center;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .package-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .package-card.featured {
+            border: 2px solid var(--primary);
+        }
+
+        .popular {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .package-card h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 32px;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .price small {
+            color: var(--gray);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .package-card ul {
+            margin-bottom: 28px;
+        }
+
+        .package-card li {
+            padding: 9px 0;
+            color: var(--gray);
+            border-bottom: 1px solid #f2f2f2;
+        }
+
+
+        /* ==============================
+           GALLERY
+        ============================== */
+
+        .event-gallery {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            grid-template-rows: 220px 220px;
+            gap: 15px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .gallery-item:first-child {
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+        }
+
+
+        /* ==============================
+           CTA
+        ============================== */
+
+        .cta {
+            padding: 0 0 90px;
+        }
+
+        .cta-box {
+            min-height: 360px;
+            border-radius: 25px;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.65),
+                    rgba(0,0,0,0.65)
+                ),
+                url("https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1800&q=85")
+                center/cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 40px;
+        }
+
+        .cta-content {
+            max-width: 700px;
+        }
+
+        .cta h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(34px, 5vw, 52px);
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #eeeeee;
+            margin-bottom: 25px;
+        }
+
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            background: #111111;
+            color: white;
+            padding: 70px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 45px;
+        }
+
+        .footer-logo {
+            font-family: "Playfair Display", serif;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        .footer-about p {
+            color: #aaaaaa;
+            max-width: 330px;
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .social-links a {
+            width: 38px;
+            height: 38px;
+            border: 1px solid #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .footer-col h3 {
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col li {
+            margin-bottom: 11px;
+        }
+
+        .footer-col a {
+            color: #aaaaaa;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary);
+            padding-left: 4px;
+        }
+
+        .hours li {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #aaaaaa;
+            font-size: 14px;
+        }
+
+        .hours li span:last-child {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2b2b2b;
+            margin-top: 45px;
+            padding-top: 22px;
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+        }
+
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media (max-width: 950px) {
+
+            .nav-links {
+                position: absolute;
+                top: 78px;
+                left: 0;
+                width: 100%;
+                background: white;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 20px 5%;
+                gap: 0;
+                box-shadow: 0 15px 25px rgba(0,0,0,0.08);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 13px 0;
+            }
+
+            .nav-links a.active::after {
+                display: none;
+            }
+
+            .nav-btn {
+                text-align: center;
+                margin-top: 8px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-image {
+                max-width: 700px;
+                margin: auto;
+            }
+
+            .events-grid,
+            .packages-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            section {
+                padding: 65px 0;
+            }
+
+            .hero {
+                min-height: 520px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .intro-content h2 {
+                font-size: 35px;
+            }
+
+            .intro-image img {
+                height: 350px;
+            }
+
+            .experience-badge {
+                width: 115px;
+                height: 115px;
+                right: 10px;
+                bottom: 20px;
+            }
+
+            .experience-badge strong {
+                font-size: 23px;
+            }
+
+            .events-grid,
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-gallery {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 180px 180px 180px;
+            }
+
+            .gallery-item:first-child {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .cta-box {
+                min-height: 420px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==============================
+     HEADER
+============================== -->
+
+<header>
+
+    <div class="container navbar">
+
+        <a href="./index.html" class="logo">
+            Food<span>ie.</span>
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="./index.html">
+                Home
+            </a>
+
+            <a href="./about.html">
+                About
+            </a>
+
+            <a href="./menu.html">
+                Menu
+            </a>
+
+            <a href="./gallery.html">
+                Gallery
+            </a>
+
+            <a href="./contact.html">
+                Contact
+            </a>
+
+            <a href="./events.html"
+               class="active">
+                Private Events
+            </a>
+
+            <a href="./reservation.html"
+               class="nav-btn">
+                Book a Table
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- ==============================
+     HERO
+============================== -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <span class="tag">
+                Celebrate With Foodie
+            </span>
+
+            <h1>
+                Make Your Special
+                <span>Moments</span>
+                Unforgettable
+            </h1>
+
+            <p>
+                From intimate family celebrations to corporate gatherings,
+                Foodie provides the perfect setting, delicious food and
+                memorable hospitality for every occasion.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="./reservation.html"
+                   class="btn btn-primary">
+                    Plan Your Event
+                </a>
+
+                <a href="./events.html"
+                   class="btn btn-outline">
+                    Explore Events
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     INTRO
+============================== -->
+
+<section class="intro">
+
+    <div class="container intro-grid">
+
+        <div class="intro-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85"
+                alt="Private event dining at Foodie">
+
+            <div class="experience-badge">
+                <strong>10+</strong>
+                <span>Years of<br>Celebrations</span>
+            </div>
+
+        </div>
+
+
+        <div class="intro-content">
+
+            <h2>
+                Your Event,
+                Our Passion
+            </h2>
+
+            <p>
+                At Foodie, we believe every celebration deserves
+                exceptional food, beautiful surroundings and thoughtful
+                service.
+            </p>
+
+            <p>
+                Whether you're celebrating a birthday, hosting a business
+                meeting or bringing your family together, our team is ready
+                to make your event special from beginning to end.
+            </p>
+
+            <ul class="feature-list">
+
+                <li>
+                    <span>✓</span>
+                    Customized event menus
+                </li>
+
+                <li>
+                    <span>✓</span>
+                    Professional service team
+                </li>
+
+                <li>
+                    <span>✓</span>
+                    Comfortable private spaces
+                </li>
+
+                <li>
+                    <span>✓</span>
+                    Flexible event arrangements
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     EVENT TYPES
+============================== -->
+
+<section id="event-types">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="small-title">
+                What We Host
+            </span>
+
+            <h2>
+                Perfect For Every Occasion
+            </h2>
+
+            <p>
+                Whatever you're celebrating, our team will help create
+                an experience your guests will remember.
+            </p>
+
+        </div>
+
+
+        <div class="events-grid">
+
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85"
+                        alt="Birthday celebration">
+
+                </div>
+
+                <div class="event-content">
+
+                    <div class="event-icon">
+                        🎂
+                    </div>
+
+                    <h3>
+                        Birthdays
+                    </h3>
+
+                    <p>
+                        Celebrate another wonderful year with great food,
+                        beautiful decorations and your favorite people.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=85"
+                        alt="Corporate event">
+
+                </div>
+
+                <div class="event-content">
+
+                    <div class="event-icon">
+                        💼
+                    </div>
+
+                    <h3>
+                        Corporate Events
+                    </h3>
+
+                    <p>
+                        Host professional meetings, team dinners and
+                        corporate gatherings in a comfortable environment.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=85"
+                        alt="Family gathering">
+
+                </div>
+
+                <div class="event-content">
+
+                    <div class="event-icon">
+                        👨‍👩‍👧‍👦
+                    </div>
+
+                    <h3>
+                        Family Gatherings
+                    </h3>
+
+                    <p>
+                        Bring everyone together for a warm family meal
+                        filled with delicious dishes and happy memories.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85"
+                        alt="Private dining">
+
+                </div>
+
+                <div class="event-content">
+
+                    <div class="event-icon">
+                        🍽️
+                    </div>
+
+                    <h3>
+                        Private Dining
+                    </h3>
+
+                    <p>
+                        Enjoy an intimate dining experience with personalized
+                        menus and dedicated service.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85"
+                        alt="Anniversary celebration">
+
+                </div>
+
+                <div class="event-content">
+
+                    <div class="event-icon">
+                        💕
+                    </div>
+
+                    <h3>
+                        Anniversaries
+                    </h3>
+
+                    <p>
+                        Make your special day even more meaningful with
+                        a romantic dinner and unforgettable atmosphere.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="event-card">
+
+                <div class="event-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85"
+                        alt="Special celebration">
+
+                </div>
+
+                <div class="event-content">
+
+                    <div class="event-icon">
+                        ✨
+                    </div>
+
+                    <h3>
+                        Special Events
+                    </h3>
+
+                    <p>
+                        Have something unique in mind? Talk to our team
+                        and we'll help bring your event idea to life.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     PACKAGES
+============================== -->
+
+<section class="packages">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="small-title">
+                Event Packages
+            </span>
+
+            <h2>
+                Choose Your Experience
+            </h2>
+
+            <p>
+                Flexible packages designed to make planning your event
+                simple and enjoyable.
+            </p>
+
+        </div>
+
+
+        <div class="packages-grid">
+
+
+            <div class="package-card">
+
+                <h3>
+                    Classic
+                </h3>
+
+                <div class="price">
+                    $25
+                    <small>/ person</small>
+                </div>
+
+                <ul>
+
+                    <li>Welcome Drink</li>
+                    <li>Starter Selection</li>
+                    <li>Main Course</li>
+                    <li>Soft Drinks</li>
+                    <li>Basic Table Setup</li>
+
+                </ul>
+
+                <a href="reservation.html"
+                   class="btn btn-primary">
+                    Choose Package
+                </a>
+
+            </div>
+
+
+            <div class="package-card featured">
+
+                <span class="popular">
+                    Most Popular
+                </span>
+
+                <h3>
+                    Premium
+                </h3>
+
+                <div class="price">
+                    $40
+                    <small>/ person</small>
+                </div>
+
+                <ul>
+
+                    <li>Welcome Drink</li>
+                    <li>Premium Starters</li>
+                    <li>Main Course Selection</li>
+                    <li>Dessert</li>
+                    <li>Decorated Table Setup</li>
+
+                </ul>
+
+                <a href="reservation.html"
+                   class="btn btn-primary">
+                    Choose Package
+                </a>
+
+            </div>
+
+
+            <div class="package-card">
+
+                <h3>
+                    Signature
+                </h3>
+
+                <div class="price">
+                    $60
+                    <small>/ person</small>
+                </div>
+
+                <ul>
+
+                    <li>Welcome Drinks</li>
+                    <li>Chef's Special Starters</li>
+                    <li>Premium Main Courses</li>
+                    <li>Dessert & Coffee</li>
+                    <li>Personalized Event Setup</li>
+
+                </ul>
+
+                <a href="reservation.html"
+                   class="btn btn-primary">
+                    Choose Package
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     EVENT GALLERY
+============================== -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="small-title">
+                Event Moments
+            </span>
+
+            <h2>
+                Celebrate Beautifully
+            </h2>
+
+            <p>
+                A glimpse of the atmosphere you can create at Foodie.
+            </p>
+
+        </div>
+
+
+        <div class="event-gallery">
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1100&q=85"
+                    alt="Elegant event setup">
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85"
+                    alt="Celebration table">
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85"
+                    alt="Private restaurant event">
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=85"
+                    alt="Restaurant celebration">
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85"
+                    alt="Special event">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     CTA
+============================== -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <div class="cta-box">
+
+            <div class="cta-content">
+
+                <h2>
+                    Let's Plan Your Perfect Event
+                </h2>
+
+                <p>
+                    Tell us about your celebration and our team will help
+                    you create a memorable Foodie experience.
+                </p>
+
+                <a href="reservation.html"
+                   class="btn btn-primary">
+                    Start Planning
+                </a>
+
+                <a href="contact.html"
+                   class="btn btn-outline">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     FOOTER
+============================== -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+
+            <!-- About -->
+
+            <div class="footer-about">
+
+                <div class="footer-logo">
+                    Food<span>ie.</span>
+                </div>
+
+                <p>
+                    Delicious food, warm hospitality and unforgettable
+                    dining experiences. Welcome to Foodie Restaurant.
+                </p>
+
+                <div class="social-links">
+
+                    <a href="#" aria-label="Facebook">
+                        f
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        i
+                    </a>
+
+                    <a href="#" aria-label="Twitter">
+                        t
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+                        ▶
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Quick Links -->
+
+            <div class="footer-col">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="./index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./about.html">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./menu.html">
+                            Our Menu
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Services -->
+
+            <div class="footer-col">
+
+                <h3>
+                    Services
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="./reservation.html">
+                            Table Reservation
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./menu.html">
+                            Dine In
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./menu.html">
+                            Take Away
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./events.html">
+                            Private Events
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Opening Hours -->
+
+            <div class="footer-col">
+
+                <h3>
+                    Opening Hours
+                </h3>
+
+                <ul class="hours">
+
+                    <li>
+                        <span>Mon - Thu</span>
+                        <span>11AM - 10PM</span>
+                    </li>
+
+                    <li>
+                        <span>Friday</span>
+                        <span>2PM - 11PM</span>
+                    </li>
+
+                    <li>
+                        <span>Saturday</span>
+                        <span>11AM - 11PM</span>
+                    </li>
+
+                    <li>
+                        <span>Sunday</span>
+                        <span>12PM - 10PM</span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © <span id="year"></span> Foodie Restaurant.
+            All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ==============================
+     JAVASCRIPT
+============================== -->
+
+<script>
+
+    /* Mobile Navigation */
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+
+        navLinks.classList.toggle("show");
+
+        if (navLinks.classList.contains("show")) {
+            menuToggle.innerHTML = "✕";
+        } else {
+            menuToggle.innerHTML = "☰";
+        }
+
+    });
+
+
+    /* Close Mobile Menu */
+
+    document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+        link.addEventListener("click", function() {
+
+            navLinks.classList.remove("show");
+            menuToggle.innerHTML = "☰";
+
+        });
+
+    });
+
+
+    /* Dynamic Copyright Year */
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+
+    /* Smooth Event Button Animation */
+
+    document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+
+        link.addEventListener("click", function(event) {
+
+            const target = document.querySelector(
+                this.getAttribute("href")
+            );
+
+            if (target) {
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }
+
+        });
+
+    });
+
+</script>
+
+
+</body>
+</html>

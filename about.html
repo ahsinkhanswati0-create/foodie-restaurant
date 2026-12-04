@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Foodie Restaurant</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --secondary: #ff9f1c;
+            --dark: #171717;
+            --gray: #777;
+            --bg: #fff8f3;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: white;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,.08);
+        }
+
+        .navbar {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white !important;
+            padding: 11px 20px;
+            border-radius: 30px;
+        }
+
+        .nav-btn:hover {
+            background: var(--dark);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .about-hero {
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.62),
+                    rgba(0,0,0,.62)
+                ),
+
+                url("https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1600&q=80")
+                center/cover;
+        }
+
+        .about-hero-content {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .about-hero span {
+            color: #ffd166;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(45px, 7vw, 70px);
+            margin: 10px 0;
+        }
+
+        .about-hero p {
+            font-size: 18px;
+            color: #eee;
+        }
+
+
+        /* ================= GENERAL ================= */
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            margin: 8px 0;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 650px;
+            margin: auto;
+        }
+
+
+        /* ================= STORY ================= */
+
+        .story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-img img {
+            height: 520px;
+            object-fit: cover;
+            border-radius: 25px;
+        }
+
+        .story-content span {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .story-content h2 {
+            font-size: 44px;
+            line-height: 1.15;
+            margin: 12px 0 20px;
+        }
+
+        .story-content p {
+            color: var(--gray);
+            margin-bottom: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 30px;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: var(--dark);
+            border-color: var(--dark);
+        }
+
+
+        /* ================= VALUES ================= */
+
+        .values {
+            background: var(--bg);
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .value-card {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.06);
+            transition: .3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .value-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .value-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            color: var(--gray);
+        }
+
+
+        /* ================= STATS ================= */
+
+        .stats {
+            background: var(--dark);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            gap: 20px;
+        }
+
+        .stat h3 {
+            font-size: 45px;
+            color: var(--secondary);
+        }
+
+        .stat p {
+            color: #bbb;
+        }
+
+
+        /* ================= CHEFS ================= */
+
+        .chef-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .chef-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,.07);
+            transition: .3s;
+        }
+
+        .chef-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .chef-card img {
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .chef-info {
+            padding: 22px;
+            text-align: center;
+        }
+
+        .chef-info h3 {
+            margin-bottom: 5px;
+        }
+
+        .chef-info span {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .chef-info p {
+            color: var(--gray);
+            margin-top: 10px;
+        }
+
+
+        /* ================= CTA ================= */
+
+        .cta {
+            background:
+                linear-gradient(
+                    rgba(255,107,53,.9),
+                    rgba(255,107,53,.9)
+                ),
+
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80")
+                center/cover;
+
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 48px;
+            margin: 10px 0;
+        }
+
+        .cta p {
+            max-width: 650px;
+            margin: auto auto 25px;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--primary);
+            border-color: white;
+        }
+
+        .cta .btn:hover {
+            background: var(--dark);
+            color: white;
+            border-color: var(--dark);
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #111;
+            color: white;
+            padding: 70px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .footer-logo {
+            font-size: 30px;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            color: #aaa;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin: 10px 0;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            transition: .3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .socials a {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #222;
+            transition: .3s;
+        }
+
+        .socials a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            border-top: 1px solid #292929;
+            margin-top: 45px;
+            padding-top: 20px;
+            text-align: center;
+            color: #777;
+        }
+
+
+        /* ================= TOAST ================= */
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #222;
+            color: white;
+            padding: 15px 22px;
+            border-radius: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: .4s;
+            z-index: 5000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 900px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 25px;
+                display: none;
+                box-shadow: 0 10px 20px rgba(0,0,0,.08);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .story {
+                grid-template-columns: 1fr;
+            }
+
+            .value-grid,
+            .chef-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            section {
+                padding: 65px 0;
+            }
+
+            .value-grid,
+            .chef-grid,
+            .stats-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-content h2,
+            .section-title h2 {
+                font-size: 34px;
+            }
+
+            .cta h2 {
+                font-size: 35px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="container navbar">
+
+        <a href="index.html" class="logo">
+            Food<span>ie.</span>
+        </a>
+
+
+        <div class="menu-toggle" id="menuToggle">
+            ☰
+        </div>
+
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="./index.html">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="./about.html" class="active">
+                    About
+                </a>
+            </li>
+
+            <li>
+                <a href="./menu.html">
+                    Menu
+                </a>
+            </li>
+
+            <li>
+                <a href="./index.html">
+                    Gallery
+                </a>
+            </li>
+
+            <li>
+                <a href="">
+                    Contact
+                </a>
+            </li>
+
+            <li>
+                <a href="./reservation.html"
+                   class="nav-btn">
+                    Book a Table
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</header>
+
+
+<!-- ================= ABOUT HERO ================= -->
+
+<section class="about-hero">
+
+    <div class="container">
+
+        <div class="about-hero-content">
+
+            <span>Welcome To Foodie</span>
+
+            <h1>Our Story</h1>
+
+            <p>
+                Great food brings people together.
+                At Foodie, we make every meal memorable.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STORY ================= -->
+
+<section>
+
+    <div class="container story">
+
+        <div class="story-img">
+
+            <img
+                src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=80"
+                alt="Foodie Restaurant">
+
+        </div>
+
+
+        <div class="story-content">
+
+            <span>Since 2011</span>
+
+            <h2>
+                Passion For Food,
+                Love For People.
+            </h2>
+
+            <p>
+                Foodie started with a simple idea:
+                create a restaurant where delicious food
+                and genuine hospitality come together.
+            </p>
+
+            <p>
+                Over the years, we have grown into a place
+                where families, friends and food lovers come
+                together to enjoy memorable moments.
+            </p>
+
+            <p>
+                Our chefs continue to experiment with flavors,
+                while our team focuses on making every guest
+                feel welcome.
+            </p>
+
+            <a href="./menu.html" class="btn">
+                Explore Our Menu
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= VALUES ================= -->
+
+<section class="values">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>What We Believe</span>
+
+            <h2>Our Core Values</h2>
+
+            <p>
+                Everything we do is guided by our passion
+                for great food and great experiences.
+            </p>
+
+        </div>
+
+
+        <div class="value-grid">
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    🌱
+                </div>
+
+                <h3>Quality</h3>
+
+                <p>
+                    We choose fresh ingredients and never
+                    compromise on the quality of our food.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    ❤️
+                </div>
+
+                <h3>Passion</h3>
+
+                <p>
+                    We put passion into every recipe,
+                    every plate and every interaction.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    🤝
+                </div>
+
+                <h3>Hospitality</h3>
+
+                <p>
+                    Every guest deserves friendly service
+                    and a warm dining experience.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+    <div class="container stats-grid">
+
+        <div class="stat">
+
+            <h3 data-count="15">0</h3>
+
+            <p>
+                Years Experience
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h3 data-count="50">0</h3>
+
+            <p>
+                Delicious Dishes
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h3 data-count="25">0</h3>
+
+            <p>
+                Expert Chefs
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h3 data-count="10000">0</h3>
+
+            <p>
+                Happy Customers
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CHEFS ================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>Meet Our Team</span>
+
+            <h2>Our Expert Chefs</h2>
+
+            <p>
+                The talented people behind every delicious
+                Foodie experience.
+            </p>
+
+        </div>
+
+
+        <div class="chef-grid">
+
+
+            <div class="chef-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80"
+                    alt="Head Chef">
+
+                <div class="chef-info">
+
+                    <h3>Michael Anderson</h3>
+
+                    <span>Head Chef</span>
+
+                    <p>
+                        Specializes in modern international cuisine.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="chef-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=800&q=80"
+                    alt="Chef">
+
+                <div class="chef-info">
+
+                    <h3>Daniel Smith</h3>
+
+                    <span>Executive Chef</span>
+
+                    <p>
+                        Passionate about creating unique flavors.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="chef-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80"
+                    alt="Chef">
+
+                <div class="chef-info">
+
+                    <h3>Olivia James</h3>
+
+                    <span>Pastry Chef</span>
+
+                    <p>
+                        Creates beautiful and delicious desserts.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <span>Ready For A Great Meal?</span>
+
+        <h2>
+            Your Table Is Waiting.
+        </h2>
+
+        <p>
+            Come visit Foodie and enjoy an unforgettable
+            dining experience with your loved ones.
+        </p>
+
+        <a href="index.html#reservation" class="btn">
+            Book Your Table
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+
+            <div class="footer-col">
+
+                <div class="footer-logo">
+                    Foodie.
+                </div>
+
+                <p>
+                    Delicious food, warm hospitality and
+                    memorable dining experiences.
+                </p>
+
+
+                <div class="socials">
+
+                    <a href="#" class="socialBtn">f</a>
+
+                    <a href="#" class="socialBtn">𝕏</a>
+
+                    <a href="#" class="socialBtn">◎</a>
+
+                    <a href="#" class="socialBtn">in</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Quick Links</h3>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="./index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./about.html">
+                            About Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./menu.html">
+                            Our Menu
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Services</h3>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="./reservation.html">
+                            Table Reservation
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./menu.html">
+                            Dine In
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./menu.html">
+                            Take Away
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./events.html">
+                            Private Events
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Opening Hours</h3>
+
+                <p>
+                    Monday - Friday<br>
+                    10:00 AM - 11:00 PM
+                </p>
+
+                <br>
+
+                <p>
+                    Saturday - Sunday<br>
+                    09:00 AM - 12:00 AM
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © <span id="year"></span>
+            Foodie Restaurant.
+            All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<div class="toast" id="toast"></div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+    /* Mobile Navigation */
+
+    const menuToggle =
+        document.getElementById("menuToggle");
+
+    const navLinks =
+        document.getElementById("navLinks");
+
+
+    menuToggle.addEventListener("click", () => {
+
+        navLinks.classList.toggle("show");
+
+    });
+
+
+    document.querySelectorAll(".nav-links a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("show");
+
+            });
+
+        });
+
+
+    /* Social Buttons */
+
+    document.querySelectorAll(".socialBtn")
+        .forEach(btn => {
+
+            btn.addEventListener("click", e => {
+
+                e.preventDefault();
+
+                showToast(
+                    "Social media link will be connected soon."
+                );
+
+            });
+
+        });
+
+
+    /* Toast */
+
+    function showToast(message) {
+
+        const toast =
+            document.getElementById("toast");
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 3000);
+
+    }
+
+
+    /* Counter Animation */
+
+    const counters =
+        document.querySelectorAll("[data-count]");
+
+    let started = false;
+
+
+    function startCounters() {
+
+        if (started) return;
+
+        const stats =
+            document.querySelector(".stats");
+
+        if (
+            stats.getBoundingClientRect().top
+            < window.innerHeight - 100
+        ) {
+
+            started = true;
+
+            counters.forEach(counter => {
+
+                const target =
+                    Number(counter.dataset.count);
+
+                let current = 0;
+
+                const increment =
+                    Math.max(1, Math.ceil(target / 80));
+
+                const timer = setInterval(() => {
+
+                    current += increment;
+
+                    if (current >= target) {
+
+                        current = target;
+
+                        clearInterval(timer);
+
+                    }
+
+                    counter.textContent =
+                        current.toLocaleString() + "+";
+
+                }, 20);
+
+            });
+
+        }
+
+    }
+
+
+    window.addEventListener(
+        "scroll",
+        startCounters
+    );
+
+    startCounters();
+
+
+    /* Current Year */
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+
+</script>
+
+
+</body>
+</html>
